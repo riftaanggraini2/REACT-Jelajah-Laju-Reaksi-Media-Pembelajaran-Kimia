@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>REACT! — Jelajah Laju Reaksi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#eef6fa;--t:#0f8b8d;--td:#0b6f72;--ink:#12355b;--mut:#5b7186;--pu:#7b5ea7;--y:#f4c430;--A:#2f80d0;--B:#f08a24}
+html,body{height:100%;background:#d9eaf1;overflow:hidden;font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;color:var(--ink);color-scheme:light}
+#stg{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:var(--bg);border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #12355b22;transform-origin:center}
+.pg{position:absolute;inset:0;padding:26px 44px 96px;display:none;flex-direction:column}
+.pg.on{display:flex;animation:fi .3s}@keyframes fi{from{opacity:0}to{opacity:1}}
+.hide{display:none!important}
+.hd{display:flex;align-items:center;gap:14px;height:56px;flex:none}.hd h2{font-size:30px;font-weight:800}
+.hd .r{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--mut)}
+.pb{width:140px;height:6px;background:#cfe3ea;border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:var(--t)}
+.card{background:#fff;border-radius:18px;box-shadow:0 2px 10px #12355b14;padding:20px}
+.btn{border:0;background:var(--t);color:#fff;font-weight:800;font-size:18px;font-family:inherit;padding:15px 30px;border-radius:14px;cursor:pointer;box-shadow:0 3px 0 var(--td)}
+.btn.s{background:#fff;color:var(--td);box-shadow:inset 0 0 0 2px var(--t)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:not(:disabled):hover{filter:brightness(1.06)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.ft{position:absolute;right:44px;bottom:20px;display:flex;gap:14px;z-index:5;width:auto!important;margin:0}
+.opt{border:2px solid #b9d6df;background:#fff;color:var(--ink);font-weight:800;font-size:17px;font-family:inherit;padding:13px 26px;border-radius:14px;cursor:pointer;transition:.15s}
+.opt.sel{background:var(--t);border-color:var(--t);color:#fff;transform:translateY(-2px)}
+textarea,input{width:100%;border:2px solid #b9d6df;border-radius:12px;padding:12px 14px;font:600 17px inherit;font-family:inherit;color:var(--ink);background:#fff}
+textarea{resize:none}
+h3{font-size:17px;font-weight:800;margin-bottom:8px}.sm{font-size:14px;color:var(--mut);line-height:1.5}
+.c{align-items:center}
+.ft.ctr{left:0;right:0;justify-content:center;pointer-events:none}.ft.ctr>*{pointer-events:auto}
+#p2 .hd{justify-content:center}#p2 .hd .r{margin-left:0}
+.ds{font-size:12px;font-weight:700;display:flex;flex-direction:column;justify-content:space-between;gap:2px}.ds b{font-size:22px;color:var(--td)}
+#p1 h1{font-size:150px;font-weight:800;line-height:1;letter-spacing:-4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cvw{position:relative}.cvw canvas{display:block;width:100%;aspect-ratio:600/380;border-radius:16px;background:#fbfeff;box-shadow:0 2px 10px #12355b14}
+.lb{display:flex;justify-content:space-between;font-weight:800;font-size:15px;padding:0 4px 5px}.lb span{color:var(--td);font-size:13px}
+.tabs{display:flex;align-items:center;gap:10px;height:46px;margin-top:4px}.tabs i{color:var(--mut);font-style:normal}
+.tab{border:2px solid #b9d6df;background:#fff;border-radius:30px;padding:8px 18px;font-weight:800;font-size:15px;font-family:inherit;color:var(--mut);cursor:pointer}
+.tab b{background:#cfe3ea;color:var(--ink);border-radius:50%;display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;margin-right:8px}
+.tab.on{background:var(--t);border-color:var(--t);color:#fff}.tab.on b{background:#fff;color:var(--td)}
+.tab.lk::after{content:" 🔒"}
+.hint{display:flex;justify-content:space-between;align-items:center;height:34px;font-size:15px;font-weight:700;color:var(--mut)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 4px 0 12px;vertical-align:-1px}
+.g3{display:grid;grid-template-columns:250px 1fr 300px;gap:20px;align-items:start}
+.g3 .opt{display:block;width:100%;margin-bottom:10px}
+.rw{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #e3eef3;font-weight:700;font-size:15px}.rw b{font-size:28px;color:var(--td)}
+.pg3{height:6px;background:#dcebf1;border-radius:9px;margin:12px 0 6px;overflow:hidden}.pg3 i{display:block;height:100%;width:0;background:var(--y)}
+.fc{cursor:pointer;text-align:left;border:0;font-family:inherit;color:var(--ink);transition:.15s}.fc:hover{transform:translateY(-3px)}
+.fc h3{font-size:20px}.fc p{font-size:15px;line-height:1.55;margin-top:8px;color:var(--mut)}
+.fc .ic{font-size:30px}
+.q{margin:6px 0 12px}.q p{font-weight:800;margin-bottom:8px;font-size:17px}.q .opt{margin-right:10px}
+.chain{display:flex;align-items:center;gap:14px;justify-content:center;margin:14px 0}.chain i{font-style:normal;font-size:28px;color:var(--t)}
+.nd,.slot{min-width:210px;padding:18px 12px;border-radius:14px;text-align:center;font-weight:800;font-size:17px}
+.nd{background:var(--ink);color:#fff}.slot{background:#fff;border:3px dashed #9cc7d3;color:var(--mut);cursor:pointer}.slot.f{border-style:solid;border-color:var(--pu);color:var(--pu)}
+.chip{display:inline-block;background:var(--pu);color:#fff;padding:11px 20px;border-radius:30px;font-weight:800;margin:0 8px;cursor:grab;user-select:none}
+.chip.sel{outline:3px solid var(--y)}.chip.u{opacity:.25;pointer-events:none}
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:30px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+#end{position:absolute;inset:0;background:var(--bg);z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}.mm{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 90%;overflow:visible}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lg i{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 5px 0 0;vertical-align:-2px}.lg{margin-right:14px}
+#s3 .card{padding:14px 16px}#s3 .rw,#p7 .rw{padding:5px 0;font-size:14px}#s3 .rw b,#p7 .rw b{font-size:22px}#p7 .q p{font-size:15px}#p7 .q .opt{padding:9px 14px;font-size:14px;margin-right:6px}
+.sc{flex:1;min-height:0;overflow-y:auto;padding:4px 8px 10px 2px}
+.sc::-webkit-scrollbar{width:10px}.sc::-webkit-scrollbar-thumb{background:#9cc7d3;border-radius:9px}
+input[type=radio]{width:20px;height:20px;padding:0;accent-color:var(--t);flex:none}
+.rd{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:8px 10px;border:2px solid #b9d6df;border-radius:12px;margin-top:8px;cursor:pointer;background:#fff;line-height:1.3}
+.mis{background:#fff4e0;border-left:6px solid var(--B)}
+.mat p,.mat li{font-size:15px;line-height:1.55}.mat h3{font-size:19px;color:var(--td)}.mat ul{padding-left:20px}
+.bs{font-size:13px;padding:10px 8px;width:100%;margin-top:8px}
+.opt.good{background:#d9f2e3;border-color:#2e9e4f;color:var(--ink)}.opt.bad{background:#fde3e1;border-color:#e53935;color:var(--ink)}.opt:disabled{color:var(--ink);cursor:default}
+#p13 .opt{display:block;width:100%;text-align:left;margin:0 0 6px;font-size:14px;padding:8px 12px;font-weight:700}
+#p13 .opt.sel{transform:none}#p13 .opt.good,#p13 .opt.bad{color:var(--ink)}
+#p10 .q .opt,#p12 .opt{font-size:15px}
+#zm{position:absolute;inset:0;background:#12355bd9;z-index:7;display:none;align-items:center;justify-content:center}#zm.on{display:flex}
+.zbox{display:flex;gap:30px;align-items:center;background:var(--bg);border-radius:22px;padding:22px 30px;width:1180px}
+.lw{position:relative;width:524px;height:524px;flex:none}
+.lw::after{content:"";position:absolute;right:-58px;bottom:-26px;width:100px;height:24px;background:#12355b;border-radius:12px;transform:rotate(45deg);z-index:-1}
+.lens{width:524px;height:524px;border-radius:50%;border:12px solid #12355b;overflow:hidden;box-shadow:0 6px 22px #12355b55;background:#eaf6fb}
+.lens canvas{display:block;width:500px;height:500px;cursor:pointer}
+.zp{flex:1;min-width:0}.zp h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.zp .rw{font-size:14px;padding:6px 0}.zp .rw b{font-size:20px}
+#p12 .lb span{font-size:12px}
+.bk{position:absolute;left:44px;bottom:20px;z-index:5;font-size:16px;padding:13px 24px}
+.lens{position:relative;background:#fbfeff!important}.lens #zlc{width:660px;height:418px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);cursor:default;background:#fbfeff}
+
+.vcw canvas{display:block;width:100%;aspect-ratio:440/350;border-radius:14px;background:#f7fcff;touch-action:none;margin-top:6px}
+.ck{margin-top:8px;border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.7;background:#f1f5f8;border-left:4px solid #9aa7b2}.ck.ok{background:#e6f6f4;border-left-color:#2e9e4f}.ck.no{background:#fff3e0;border-left-color:#e08a1e}.vtm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.vtm div{background:#fff;border-radius:12px;box-shadow:0 2px 8px #12355b14;padding:6px 10px;text-align:center}.vtm span{display:block;font-size:12px;font-weight:700;color:var(--mut)}.vtm b{font-size:17px;color:var(--td)}
+.tmr{margin-top:8px;text-align:center;font-weight:800;font-size:20px;color:var(--td);background:#fff;border-radius:12px;padding:6px;box-shadow:0 2px 8px #12355b14}
+.stt{text-align:center;margin-top:4px;font-size:12.5px}
+#p12top{display:grid;grid-template-columns:1fr auto;gap:12px 28px;align-items:center;padding:16px 20px}
+.rdrow{display:flex;gap:10px;flex-wrap:wrap}.rdrow .rd{flex:1 1 170px;margin-top:8px}
+.p12side{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:230px}.lgd{font-size:12.5px;font-weight:700;line-height:1.9}
+.b2{max-width:860px;margin:0 auto}.bcard{padding:14px 16px!important;display:flex;flex-direction:column;gap:2px}
+#p10 .card,#p14 .card{padding:clamp(14px,2.4vw,22px)}
+@media (max-width:720px){#p12top{grid-template-columns:1fr}.p12side{max-width:none}}
+/* ===== RESPONSIF: HP & LAPTOP ===== */
+html,body{height:100%;height:100dvh}
+#stg{position:absolute;left:0;right:0;top:0;bottom:0;margin:0 auto;width:100%;max-width:1400px;height:100%;border-radius:0;transform:none}
+@media (min-width:1100px) and (min-height:640px){#stg{top:10px;bottom:10px;height:auto;border-radius:22px}}
+.pg{padding:max(clamp(12px,2.2vw,26px),env(safe-area-inset-top)) max(clamp(14px,3.4vw,44px),env(safe-area-inset-right)) 0 max(clamp(14px,3.4vw,44px),env(safe-area-inset-left));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pg>*{flex-shrink:0}
+.sc{flex:none;min-height:auto;overflow:visible;padding:4px 0 10px}
+.hd{height:auto;min-height:48px;gap:10px}.hd h2{font-size:clamp(19px,3.2vw,30px);min-width:0}.hd .r{white-space:nowrap}.pb{width:clamp(70px,12vw,140px)}
+.card{padding:clamp(14px,2.2vw,20px)}
+.ft{position:sticky;left:auto;right:auto;bottom:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px 14px;width:100%!important;margin:auto 0 0!important;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 75%,rgba(238,246,250,0))}
+.ft.ctr{pointer-events:auto;justify-content:center}
+.ft>.sm{flex:1 1 160px;text-align:right}.ft.ctr>.sm{text-align:center}
+.bk{position:static;left:auto;bottom:auto}.ft .bk{margin-right:auto}.ft.ctr .bk{margin-right:0}
+.q{display:flex;flex-wrap:wrap;gap:8px 10px}.q .opt{margin:0}
+#p1{justify-content:flex-start}
+#p1 h1{font-size:clamp(56px,min(17vw,26vh),150px);letter-spacing:-.025em}
+#p1 .mas svg{width:clamp(80px,16vw,210px);height:auto}
+@media (max-height:480px){#p1 .mas{display:none}}
+#p5 .two{grid-template-columns:repeat(2,minmax(0,480px))!important;gap:clamp(12px,2.4vw,28px)!important}
+#p5 .cvw{max-width:460px;margin:0 auto}
+#p12 .two{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
+#p12 .cvw{max-width:370px;margin:0 auto;width:100%}
+#p12 .lb{flex-wrap:wrap;gap:2px 8px}
+.bs{font-size:14px;padding:12px 8px}
+@media (max-width:860px){
+ #p3 .two,#p4 .sc>div,#p10 .sc>div,#p14 .two,#p15 .sc>div,#p12 .sc>div:first-child{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:720px){#p5 .card{flex-direction:column;align-items:stretch!important}#p5 .card textarea{flex:none!important}}
+@media (max-width:600px){
+ #p5 .two,#p12 .two{grid-template-columns:minmax(0,1fr)!important}
+ #p5 .cvw{max-width:440px}#p12 .cvw{max-width:360px}
+ .hd .who{display:none}
+ .btn{font-size:16px;padding:12px 20px}.ft .btn{flex:1 1 auto}
+ .opt{font-size:15px;padding:11px 16px}
+}
+#zm{overflow:auto;padding:10px}
+.zbox{width:min(1180px,100%);gap:clamp(12px,2.4vw,30px);padding:clamp(12px,2vw,22px) clamp(14px,2.4vw,30px);margin:auto}
+.zbox.col{flex-direction:column;align-items:stretch}
+.zbox.col .lw{align-self:center}.zbox.col .lw::after{display:none}
+.lens{position:absolute!important;left:0;top:0;transform-origin:0 0}
+.zp h2{font-size:clamp(18px,2.6vw,26px)}
+#toast{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:90%;text-align:center}
+#end{overflow:auto;padding:20px;justify-content:flex-start}
+#end::before,#end::after{content:"";flex:1 0 0}
+#end .mas svg{width:clamp(100px,24vw,170px);height:auto}
+</style></head><body><div id="stg">
+
+<section class="pg on c" id="p1"><canvas id="hero" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+<div style="position:relative;text-align:center;margin-top:auto"><h1>REACT!</h1><div style="font-size:clamp(24px,5.6vw,46px);font-weight:800;color:var(--t);margin-top:4px">Jelajah Laju Reaksi</div><p style="font-size:clamp(14px,2.4vw,22px);color:var(--mut);margin-top:12px;font-weight:600">Eksplorasi Pengaruh Luas Permukaan melalui Tumbukan Antarpartikel</p></div>
+<button class="btn" id="n1" style="position:relative;margin:clamp(20px,6vh,56px) 0 auto;font-size:clamp(18px,3vw,24px);padding:clamp(14px,2.4vw,20px) clamp(40px,8vw,70px)">MULAI</button>
+<div class="mas" data-s="210" style="position:absolute;right:4vw;bottom:2vh"></div></section>
+
+<section class="pg c" id="p2"><div class="hd" data-t="Identitas Siswa"></div>
+<div class="card" style="width:min(560px,100%);margin-top:clamp(8px,6vh,70px);display:flex;flex-direction:column;gap:14px"><div class="mas" data-s="90" style="align-self:center"></div>
+<label><h3>Nama</h3><input id="nm" autocomplete="off" placeholder="Tulis namamu"></label><label><h3>Kelas</h3><input id="kl" autocomplete="off" placeholder="Contoh: XI IPA 1"></label></div>
+<div class="ft ctr"><button class="btn" id="n2" disabled>LANJUT</button></div></section>
+
+<section class="pg" id="p3"><div class="hd" data-t="Beranda"></div>
+<div style="text-align:center;margin:6px 0 10px"><div style="font-size:clamp(24px,4.4vw,40px);font-weight:800">REACT! — Jelajah Laju Reaksi</div><p class="sm" style="font-size:18px;margin-top:6px">Klik menu di bawah untuk membuka isinya.</p></div>
+<div class="two" style="align-items:start;grid-template-columns:repeat(3,1fr);gap:16px">
+<button class="card fc" data-x="1"><div class="ic">📘</div><h3>CAPAIAN PEMBELAJARAN (CP)</h3><p class="hide" style="font-size:14px;line-height:1.55">Pada akhir fase F, peserta didik memiliki kemampuan untuk memahami konsep laju reaksi serta mampu menjelaskan faktor-faktor yang mempengaruhi laju reaksi meliputi konsentrasi, suhu, luas permukaan bidang sentuh dan katalis.</p></button>
+<button class="card fc" data-x="1"><div class="ic">🎯</div><h3>TUJUAN PEMBELAJARAN</h3><p class="hide" style="font-size:14px;line-height:1.6">1. Peserta didik mampu menjelaskan pengaruh luas permukaan terhadap laju reaksi dengan tepat melalui orientasi masalah dan pengerjaan simulasi virtual.<br>2. Peserta didik mampu menganalisis hubungan ukuran partikel CaCO₃ dan luas permukaan terhadap frekuensi tumbukan efektif berdasarkan teori tumbukan melalui pengamatan simulasi.</p></button>
+<button class="card fc" data-x="1"><div class="ic">🧭</div><h3>PETUNJUK PENGGUNAAN</h3><p class="hide" style="font-size:13px;line-height:1.5"><b>Cara menggunakan media:</b><br>1. Klik <b>LANJUT</b> (kanan bawah) untuk pindah halaman. Tombol ini terkunci sampai tugas di halaman itu selesai.<br>2. Klik <b>KEMBALI</b> (kiri bawah) untuk melihat halaman sebelumnya.<br>3. Pada halaman berisi kartu, <b>klik setiap kartu</b> agar isinya terbuka.<br>4. Pilih jawaban, lalu <b>tulis alasanmu</b> pada kotak yang tersedia.<br>5. Tombol <b>🔍 Lihat Struktur Partikel</b> memperlihatkan susunan partikel zat.<br>6. Pada simulasi: pilih prediksi, klik tombol <b>Masukkan</b> padatan ke gelas, lalu amati partikel di dalam gelas sampai reaksi selesai dan bandingkan waktunya. Gunakan <b>Reset Eksperimen</b> jika perlu. Pada Orientasi Masalah, <b>seret (drag)</b> tablet vitamin C effervescent ke dalam gelas.<br>7. Jawab pertanyaan pada bagian <b>Ayo Analisis!</b>, kerjakan <b>Uji Kompetensi</b>, lalu klik <b>SELESAI</b>.</p></button></div>
+<div class="ft ctr"><span class="sm" id="k3" style="align-self:center;font-weight:700"></span><button class="btn" id="n3">MULAI KEGIATAN</button></div></section>
+
+<section class="pg" id="p4"><div class="hd" data-t="Kenali Laju Reaksi"></div>
+<div class="card" style="margin:6px 0 12px;font-size:17px;line-height:1.5">Ini pengetahuan awalmu sebelum melakukan simulasi. <b>Klik setiap kartu</b> untuk membacanya.</div>
+<div class="sc"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start"><button class="card fc" data-x="1"><div class="ic">⏱️</div><h3>Laju Reaksi</h3><p class="hide" style="font-size:15px">Laju reaksi menyatakan seberapa cepat suatu reaksi berlangsung, yaitu laju berkurangnya konsentrasi pereaksi (reaktan) atau laju bertambahnya konsentrasi produk tiap satuan waktu. Satuan yang umum digunakan adalah mol L⁻¹ s⁻¹ (M/s).</p></button><button class="card fc" data-x="1"><div class="ic">💥</div><h3>Teori Tumbukan</h3><p class="hide" style="font-size:15px">Menurut teori tumbukan, reaksi kimia terjadi jika partikel-partikel pereaksi saling bertumbukan. Namun, tidak semua tumbukan menghasilkan reaksi. Tumbukan yang menghasilkan reaksi disebut <b>tumbukan efektif</b>, yaitu tumbukan yang memiliki energi minimum (energi aktivasi) dan arah/orientasi yang tepat. Makin banyak tumbukan efektif per satuan waktu, makin cepat reaksinya.</p></button><button class="card fc" data-x="1"><div class="ic">🧱</div><h3>Luas Permukaan Bidang Sentuh</h3><p class="hide" style="font-size:14px">Pada reaksi yang melibatkan zat padat, reaksi terjadi pada <b>permukaan</b> zat yang bersentuhan dengan pereaksi lain. Makin kecil ukuran partikel zat padat (massa sama), makin luas permukaan bidang sentuhnya. Makin luas permukaan bidang sentuh, makin banyak partikel yang bertumbukan sehingga peluang terjadinya tumbukan efektif makin besar dan laju reaksi makin cepat.</p></button></div></div>
+<div class="ft"><span class="sm" id="k4" style="align-self:center;font-weight:700"></span><button class="btn" id="n4">LANJUT</button></div></section>
+
+<section class="pg" id="p5"><div class="hd" data-t="Amati & Prediksi"></div>
+
+<div class="two" style="justify-content:center;gap:28px;margin-top:8px"><div class="card" style="padding:14px 16px"><div class="lb">BATU KAPUR UTUH<span id="s5a"></span></div><div class="cvw"><canvas id="v1"></canvas></div></div><div class="card" style="padding:14px 16px"><div class="lb">SERBUK BATU KAPUR<span id="s5b"></span></div><div class="cvw"><canvas id="v2"></canvas></div></div></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin:16px 0 6px"><button class="btn s" id="zb">🔍 LIHAT STRUKTUR PARTIKEL</button><div id="leg5" class="hide" style="font-size:14px;font-weight:700;color:var(--ink)">Padatan CaCO₃: <span class="lg"><i style="background:#d32f2f"></i>Ca</span><span class="lg"><i style="background:#f08a24"></i>C</span><span class="lg"><i style="background:#2a62a8"></i>O</span></div><span class="sm" id="zc"></span></div>
+<div class="card" style="margin-top:14px;padding:20px 26px;display:flex;flex-direction:column;align-items:center;gap:14px"><div style="text-align:center;font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.5">Pernahkah kamu melihat batu kapur? Nah, batu kapur merupakan senyawa CaCO₃.<br>Menurutmu, bentuk batu kapur yang mana yang memiliki luas permukaan lebih besar?</div><div class="q" data-q="pred" style="margin:0;justify-content:center"><button class="opt" data-v="bulk">BONGKAHAN</button><button class="opt" data-v="powder">SERBUK</button></div><textarea id="why" rows="2" style="width:100%" placeholder="Tuliskan alasan prediksimu (wajib diisi)"></textarea></div>
+<div class="ft"><span class="sm" id="k5" style="align-self:center;font-weight:700"></span><button class="btn" id="n5" disabled>SIMPAN &amp; LANJUT</button></div></section>
+
+
+
+
+
+
+
+<section class="pg" id="p9"><div class="hd" data-t="Ayo Analisis!"></div>
+<div class="sc"><div class="card" style="margin-bottom:12px;background:#fff4e0;border-left:6px solid var(--B)"><h3 style="font-size:19px">🔎 Ayo Analisis!</h3><p style="font-size:15px;line-height:1.6">Gunakan <b>data simulasi</b> dan <b>persamaan reaksi</b> di bawah ini sebagai bahan analisismu. Hubungkan apa yang kamu lihat pada tingkat partikel dengan laju reaksi.</p>
+<div style="text-align:center;font-size:clamp(15px,2.2vw,21px);font-weight:800;color:var(--td);margin:10px 0 4px;overflow-x:auto;white-space:nowrap">CaCO₃(s) + 2H⁺(aq) → Ca²⁺(aq) + H₂O(l) + CO₂(g)</div><div id="anD" style="margin-top:8px"></div></div>
+<div class="card" style="margin-bottom:12px"><h3 style="font-size:19px">Analisis 1</h3><p style="font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.5">Bandingkan waktu reaksi dan frekuensi tumbukan antara Gelas A (bongkahan) dan Gelas B (serbuk) pada data simulasi. Berdasarkan perbandingan tersebut, bagaimana pengaruh luas permukaan terhadap laju reaksi?</p><textarea id="a1" rows="4" placeholder="Tuliskan analisismu di sini..."></textarea><div class="ck" id="ck1"><button type="button" class="ckb" data-i="1" style="font:inherit;font-size:13.5px;font-weight:700;padding:5px 14px;border-radius:8px;border:1px solid #9aa7b2;background:#fff;cursor:pointer">Cek Jawaban</button> <span class="ckr" style="margin-left:6px"></span></div></div>
+<div class="card"><h3 style="font-size:19px">Analisis 2</h3><p style="font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.5">Pada reaksi CaCO₃(s) + 2H⁺(aq) → Ca²⁺(aq) + H₂O(l) + CO₂(g), ion H⁺ harus menumbuk partikel CaCO₃ yang berada di permukaan. Analisislah hubungan antara luas permukaan dan frekuensi tumbukan efektif, lalu jelaskan dengan bahasamu sendiri mengapa serbuk bereaksi lebih cepat daripada bongkahan.</p><textarea id="a2" rows="4" placeholder="Tuliskan analisismu di sini..."></textarea><div class="ck" id="ck2"><button type="button" class="ckb" data-i="2" style="font:inherit;font-size:13.5px;font-weight:700;padding:5px 14px;border-radius:8px;border:1px solid #9aa7b2;background:#fff;cursor:pointer">Cek Jawaban</button> <span class="ckr" style="margin-left:6px"></span></div></div></div>
+<div class="ft"><span class="sm" id="k9" style="align-self:center;font-weight:700"></span><button class="btn" id="fin" disabled>LANJUT KE UJI KOMPETENSI</button></div></section>
+
+<section class="pg" id="p10"><div class="hd" data-t="Orientasi Masalah"></div>
+<div class="sc"><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+<div class="card"><h3 style="font-size:20px">📖 Situasi di Rumah</h3><p style="font-size:16px;line-height:1.6;margin-top:6px">Rina menyiapkan dua gelas yang berisi <b>200 mL air</b> dengan <b>suhu yang sama</b>. Pada <b>Gelas 1</b>, Rina memasukkan satu <b>tablet vitamin C effervescent yang utuh</b>. Pada <b>Gelas 2</b>, Rina memasukkan tablet vitamin C effervescent yang sama dan <b>massanya sama</b>, namun <b>digerus menjadi serbuk halus</b>. Keduanya menghasilkan gelembung gas pada gelas. <b>Coba sendiri:</b> tablet dan serbuk berada di wadahnya masing-masing. Seret (drag) ke dalam gelas, lalu tunggu sampai habis bereaksi.</p><div class="vcw"><canvas id="vc"></canvas></div><div class="vtm"><div><span>Gelas 1</span><b id="vt1">⏱ 0,0 detik</b></div><div><span>Gelas 2</span><b id="vt2">⏱ 0,0 detik</b></div></div><p class="sm" id="vh" style="margin-top:8px;font-weight:700"></p><button class="btn s bs" id="vrs" style="width:auto;padding:8px 16px">↻ Ulangi</button></div>
+<div class="card"><h3 style="font-size:20px">🤔 Pertanyaan Pemantik</h3><p style="font-size:17px;line-height:1.55;margin:6px 0 12px;font-weight:700">Berdasarkan orientasi masalah tersebut, menurutmu mengapa vitamin C effervescent dalam bentuk serbuk (gelas 2) dapat larut lebih cepat dibandingkan dalam bentuk tablet utuh (gelas 1)? Jelaskan alasanmu!</p>
+<textarea id="ow" rows="7" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+</div>
+</div></div>
+<div class="ft"><span class="sm" id="k10" style="align-self:center;font-weight:700"></span><button class="btn" id="n10" disabled>LANJUT</button></div></section>
+
+
+
+<section class="pg" id="p12"><div class="hd" data-t="Simulasi CaCO₃ + HCl"></div>
+<div class="sc"><div class="card" id="p12top"><div><h3>TAHAP 1 — PREDICT</h3><p class="sm" style="font-size:14px">Massa CaCO₃, volume dan konsentrasi HCl, serta suhu sama. Hanya bentuk padatan yang berbeda. Gelas mana yang bereaksi <b>lebih cepat</b>?</p>
+<div class="rdrow"><label class="rd"><input type="radio" name="lp" value="A">Gelas A (bongkahan)</label><label class="rd"><input type="radio" name="lp" value="B">Gelas B (serbuk)</label></div>
+<p class="sm" id="llk" style="font-size:12.5px;margin-top:8px">🔒 Tombol eksperimen terkunci sampai kamu memilih prediksi.</p><div class="sm" id="lpm" style="margin-top:8px;font-size:13px;line-height:1.5"></div></div>
+<div class="p12side"><div class="lgd"><span class="dot" style="background:#e53935;margin-left:0"></span>H⁺ <span class="dot" style="background:#2f80d0"></span>Ca²⁺ <span class="dot" style="background:#8d9aa6"></span>CO₃²⁻ <span class="dot" style="background:#cdeaf8;border:2px solid #4696c8"></span>gelembung CO₂</div>
+<button class="btn s bs" id="lrs" style="width:auto;padding:9px 18px;margin:0">↻ Reset Eksperimen</button></div></div>
+<div class="card" style="margin-top:14px;text-align:center;padding:12px 18px"><div class="sm" style="font-weight:800;font-size:13px;margin-bottom:4px">PERSAMAAN REAKSI</div><div style="font-size:clamp(14px,2.3vw,23px);font-weight:800;color:var(--td);line-height:1.6;white-space:nowrap;overflow-x:auto">CaCO₃(s) + 2H⁺(aq) &rarr; Ca²⁺(aq) + H₂O(l) + CO₂(g)</div></div>
+<h3 style="text-align:center;margin:16px 0 10px">TAHAP 2 — OBSERVE: amati partikel di dalam gelas beaker</h3>
+<div class="two b2">
+<div class="card bcard"><div class="lb">GELAS A — BONGKAHAN<span id="lsA"></span></div><div class="cvw"><canvas id="lcA" width="580" height="540" style="aspect-ratio:290/270"></canvas></div><button class="btn bs" id="laA" disabled>Masukkan Bongkahan CaCO₃ ke Gelas A</button><div class="tmr" id="tmA">⏱ Waktu: 0,0 detik</div><div class="sm stt" id="stA"></div></div>
+<div class="card bcard"><div class="lb">GELAS B — SERBUK<span id="lsB"></span></div><div class="cvw"><canvas id="lcB" width="580" height="540" style="aspect-ratio:290/270"></canvas></div><button class="btn bs" id="laB" disabled>Masukkan Serbuk CaCO₃ ke Gelas B</button><div class="tmr" id="tmB">⏱ Waktu: 0,0 detik</div><div class="sm stt" id="stB"></div></div></div>
+<p class="sm" style="margin:14px 4px 6px;font-size:12.5px"><b>Catatan:</b> simulasi ini merupakan <b>hasil model, bukan dari eksperimen langsung</b>. Waktu pada simulasi hanyalah model untuk membandingkan kedua gelas, bukan waktu eksperimen sebenarnya.</p></div>
+<div class="ft"><span class="sm" id="k12" style="align-self:center;font-weight:700"></span><button class="btn" id="n12" disabled>LANJUT KE TAHAP 3</button></div></section>
+
+<section class="pg" id="p14"><div class="hd" data-t="Simulasi — Tahap 3"></div>
+<div class="sc"><p class="sm" style="margin-bottom:8px;font-size:13px"><b>Data berikut berasal dari simulasi (hasil model), bukan dari eksperimen langsung.</b></p><div class="two"><div class="card"><h3>GELAS A — BONGKAHAN (data simulasi)</h3><div id="dA"></div></div><div class="card"><h3>GELAS B — SERBUK (data simulasi)</h3><div id="dB"></div></div></div>
+<div class="card" style="margin-top:12px"><h3>TAHAP 3 — EXPLAIN</h3><p class="sm" style="font-size:14px;margin-bottom:6px">Setelah mengamati partikel di dalam gelas, jelaskan dengan kata-katamu sendiri mengapa laju reaksi kedua gelas berbeda (min. 40 huruf).</p><textarea id="lex" rows="5" placeholder="Tulis penjelasan ilmiahmu di sini..."></textarea><div id="lck" class="sm" style="font-size:13px;line-height:1.6;margin-top:6px"></div></div></div>
+<div class="ft"><span class="sm" id="k14" style="align-self:center;font-weight:700"></span><button class="btn" id="n14" disabled>LANJUT</button></div></section>
+<section class="pg" id="p13"><div class="hd" data-t="Uji Kompetensi"></div>
+<div class="sc"><div class="card" style="margin-bottom:12px;padding:12px 18px;font-size:15px;line-height:1.5"><b>Petunjuk:</b> pilih satu jawaban (A–D) untuk setiap soal (5 soal). Skor otomatis (0–100) muncul setelah menekan HITUNG SKOR.</div>
+<div id="evl"></div>
+<div id="evr" class="card hide" style="text-align:center;background:#e6f6f4"><div style="font-size:18px;font-weight:800">NILAI UJI KOMPETENSI</div><div id="evs" style="font-size:80px;font-weight:800;color:var(--td);line-height:1.1"></div><div id="evt" class="sm" style="font-size:16px;font-weight:700"></div></div></div>
+<div class="ft"><span class="sm" id="k13" style="align-self:center;font-weight:700"></span><button class="btn s" id="ev" disabled>HITUNG SKOR</button><button class="btn" id="fin2" disabled>LANJUT</button></div></section>
+<section class="pg" id="p15"><div class="hd" data-t="Rangkuman & Penutup"></div>
+<div class="sc"><div style="display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:start"><div class="card mat"><h3>Yang sudah kamu pelajari</h3><ul style="margin-top:6px;display:flex;flex-direction:column;gap:8px">
+<li><b>Laju reaksi</b> menyatakan seberapa cepat pereaksi berkurang atau produk bertambah tiap satuan waktu.</li>
+<li>Reaksi terjadi karena partikel <b>bertumbukan</b>. Tumbukan yang menghasilkan reaksi disebut <b>tumbukan efektif</b>.</li>
+<li>Menggerus zat padat tidak mengubah massanya, tetapi membuat <b>luas permukaan bidang sentuh</b> total menjadi lebih besar.</li>
+<li>Pada bongkahan, tumbukan terjadi lebih dahulu di lapisan terluar. Pada serbuk, lebih banyak partikel terpapar sehingga <b>frekuensi tumbukan</b> dan <b>tumbukan efektif per detik</b> lebih banyak.</li>
+<li>Jadi, <b>makin besar luas permukaan, makin besar laju reaksi</b>. Jumlah produk akhir tetap sama; yang berbeda hanya kecepatannya.</li></ul></div>
+<div class="card" style="text-align:center;background:#e6f6f4"><div style="font-size:16px;font-weight:800">NILAI UJI KOMPETENSI</div><div id="evs2" style="font-size:72px;font-weight:800;color:var(--td);line-height:1.1"></div><p class="sm">Klik <b>SELESAI</b> untuk mengirim hasilmu.</p></div></div></div>
+<div class="ft"><button class="btn" id="fin3">SELESAI</button></div></section>
+<div id="zm"><div class="zbox"><div class="lw"><div class="lens"><canvas id="zlc"></canvas></div></div>
+<div class="zp"><h2 id="zt"></h2><p id="zd" style="font-size:14.5px;line-height:1.55;margin-bottom:8px"></p>
+<div style="font-size:13px;font-weight:700;margin-bottom:6px"><span class="dot" style="background:#e53935;margin-left:0"></span>H⁺ <span class="dot" style="background:#2e9e4f"></span>Cl⁻ <span class="dot" style="background:#2f80d0"></span>Ca²⁺ <span class="dot" style="background:#8d9aa6"></span>CO₃²⁻ <span class="dot" style="background:#cdeaf8;border:2px solid #4696c8"></span>CO₂</div>
+<div class="rw">Frekuensi tumbukan (per detik)<b id="z2">…</b></div><div class="rw">Tumbukan efektif (per detik)<b id="z3">…</b></div><div class="rw">Gas CO₂ terbentuk<b id="z4">0</b></div><div class="rw">CaCO₃ tersisa<b id="z1">100%</b></div>
+<p class="sm" style="margin-top:10px;font-size:12.5px"><b>Simulasi ini merupakan hasil model, bukan dari eksperimen langsung.</b></p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><button class="btn s" id="zp" style="font-size:15px;padding:10px 18px">⏸ Jeda</button><button class="btn s" id="zr" style="font-size:15px;padding:10px 18px">↻ Ulangi</button><button class="btn" id="zx" style="font-size:15px;padding:10px 18px">TUTUP ZOOM</button></div></div></div></div>
+<div id="end"><div class="mas" data-s="170"></div><h1 style="font-size:clamp(30px,7vw,60px);font-weight:800">Eksplorasi selesai!</h1><p class="sm" style="font-size:20px" id="endn"></p><p class="sm" id="ends" style="font-size:26px;font-weight:800;color:var(--td)"></p><p class="sm" id="sts" style="font-size:18px;font-weight:700;color:var(--td)"></p><button class="btn s hide" id="rt" style="font-size:16px;padding:10px 24px">↻ KIRIM ULANG</button></div>
+<div id="toast"></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ORDER=[1,2,3,10,4,5,12,14,9,13,15];
+const W=600,H=380,R=10,SP=20,CR=9,sims=[],S={},data={};let cur=1,st=1,cond=null,zm=0,okc=false,saved=false;const done={1:0,2:0};
+const M=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"${s>=90?' class="mm"':''}><g stroke="#12355b" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M24 53v6M40 53v6"/><path d="M18 33Q9 33 8 23"/><path d="M46 33Q55 35 57 43"/></g><g fill="#fff" stroke="#12355b" stroke-width="2"><ellipse cx="22.500" cy="60.500" rx="4.500" ry="2.200" fill="#f4c430"/><ellipse cx="41.500" cy="60.500" rx="4.500" ry="2.200" fill="#f4c430"/><circle cx="8" cy="21" r="3.500"/><circle cx="57.500" cy="45" r="3.500"/></g><path d="M18 8v32a14 14 0 0 0 28 0V8z" fill="#fff" stroke="#12355b" stroke-width="3" stroke-linejoin="round"/><path d="M18.100 42h27.800a14 14 0 0 1-27.800 0z" fill="#5fc4c0"/><path d="M18 42.500q4-2.500 7.500 0t7 0 7 0 4.500-.5" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="15" y="4" width="34" height="6" rx="3" fill="#fff" stroke="#12355b" stroke-width="3"/><circle cx="26" cy="21" r="4.800" fill="#fff" stroke="#12355b" stroke-width="2"/><circle cx="38" cy="21" r="4.800" fill="#fff" stroke="#12355b" stroke-width="2"/><circle cx="27" cy="22" r="2.400" fill="#12355b"/><circle cx="39" cy="22" r="2.400" fill="#12355b"/><circle cx="27.800" cy="21" r=".9" fill="#fff"/><circle cx="39.800" cy="21" r=".9" fill="#fff"/><ellipse cx="21.500" cy="30" rx="3" ry="1.800" fill="#ff9aa8" opacity=".75"/><ellipse cx="42.500" cy="30" rx="3" ry="1.800" fill="#ff9aa8" opacity=".75"/><path d="M27 30q5 5.500 10 0z" fill="#c62828" stroke="#12355b" stroke-width="1.800" stroke-linejoin="round"/><circle cx="26" cy="49" r="1.800" fill="#fff" opacity=".8"/><circle cx="37" cy="47" r="1.300" fill="#fff" opacity=".8"/></svg>`;
+function T(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(T.h);T.h=setTimeout(()=>t.classList.remove('on'),2200)}
+/* ===== KELAS PARTIKEL ===== */
+// Ion bebas: k='A' H+ (merah), k='B' Cl- (hijau). Bergerak acak terus-menerus (Brownian motion)
+class Ion{constructor(k,x,y,a){this.k=k;this.x=x;this.y=y;this.a=a;this.vx=Math.cos(a)*1.0;this.vy=Math.sin(a)*1.0;this.cd=0}}
+// Padatan CaCO3: array posisi bola biru (Ca) dan abu-abu (CO3), tersusun bergantian pada kisi
+class CaCO3Solid extends Array{static get[Symbol.species](){return Array}
+ constructor(sh){super();this.C=[];
+  if(sh=='bulk')this.grid(12,6,300,195,0,0); // Kondisi A: satu formasi grid besar, terkunci rapat
+  else if(sh)[[130,95,.3],[290,75,-.4],[450,105,.6],[190,265,-.2],[350,240,.5],[490,285,-.5]].forEach((g,k)=>this.grid(4,3,g[0],g[1],g[2],k%2)) // Kondisi B: 6 kelompok grid kecil
+ }
+ grid(c,r,cx,cy,an,par){const co=Math.cos(an),si=Math.sin(an);this.C.push({x:cx,y:cy});
+  for(let i=0;i<c;i++)for(let j=0;j<r;j++){const u=i-(c-1)/2,v=j-(r-1)/2;this.push({x:cx+(u*co-v*si)*SP,y:cy+(u*si+v*co)*SP,t:(i+j+par)%2?'CO3':'Ca',ex:true,sh:0,open:0})}
+  this.refresh()}
+ refresh(){this.forEach(p=>{p.ex=this.filter(q=>q!==p&&Math.hypot(q.x-p.x,q.y-p.y)<SP*1.25).length<4})} // ex = partikel permukaan terluar
+ remove(p){this.splice(this.indexOf(p),1);this.refresh()}}
+function lab(c,s,x,y,f,col){c.font='800 '+f+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y+.5);c.textBaseline='alphabetic'}
+function ball(c,x,y,r,c1,c2){const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function dm(c,k,x,y,a,al){const D={A:['#c62828',8,'H⁺','#ff8a80'],B:['#1b8a3d',10,'Cl⁻','#8ee6a5'],P:[0,12,'CO₂']}[k],r=D[1];
+ c.globalAlpha=al==null?1:al;
+ if(k=='P'){c.fillStyle='rgba(190,230,250,.3)';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle='rgba(70,150,200,.95)';c.lineWidth=1.5;c.stroke();c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(x-r*.4,y-r*.4,r*.2,0,7);c.fill();lab(c,D[2],x,y,8,'#2a6a8a')}
+ else{ball(c,x,y,r,D[3],D[0]);c.strokeStyle='rgba(18,53,91,.5)';c.lineWidth=1;c.beginPath();c.arc(x,y,r,0,7);c.stroke();lab(c,D[2],x,y,k=='A'?9:8,'#fff')}
+ c.globalAlpha=1}
+function drawSolid(c,P,hl){if(hl){c.fillStyle='#f08a24';P.forEach(p=>{if(p.ex){c.beginPath();c.arc(p.x,p.y,R+2.5,0,7);c.fill()}})}P.forEach(p=>{const j=p.sh?p.sh*.35:0,ca=p.t=='Ca',x=p.x+(Math.random()-.5)*j,y=p.y+(Math.random()-.5)*j;
+ ball(c,x,y,R-.5,ca?'#8cc4f5':'#d0d8df',ca?'#2f80d0':'#7d8b98');c.strokeStyle=p.ex?'#12355b':'rgba(18,53,91,.3)';c.lineWidth=p.ex?1.5:1;c.beginPath();c.arc(x,y,R-.5,0,7);c.stroke();
+ lab(c,ca?'Ca':'CO₃',x,y,ca?8:7,'#fff')})}
+class Sim{constructor(cv){this.cv=cv;cv.width=W*2;cv.height=H*2;this.c=cv.getContext('2d');this.acc=0;this.last=0;this.o={};sims.push(this);this.reset({})}
+ rn(){if(this.sd==null)return Math.random();let t=this.sd+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+ reset(o){if(o)this.o=o;this.sd=this.o.seed==null?null:this.o.seed;this.P=new CaCO3Solid(this.o.shape);this.tot=this.P.length;this.M=[];this.F=[];this.X=[];this.L=[];this.G=[];this.nw=[];this.n={c:0,e:0,p:0};this.t=0;this.run=false;this.done=false;this.closing=false;this.clr=1;
+  for(let i=0;i<14;i++)this.M.push(this.sp('A',1),this.sp('B',1))}
+ sp(k,r){let x,y;if(r){do{x=30+this.rn()*(W-60);y=30+this.rn()*(H-60)}while(this.P.some(p=>Math.hypot(p.x-x,p.y-y)<34))}
+  else{const s=this.rn()<.5;x=s?(this.rn()<.5?14:W-14):30+this.rn()*(W-60);y=s?30+this.rn()*(H-60):(this.rn()<.5?14:H-14)}
+  return new Ion(k,x,y,r?this.rn()*6.28:Math.atan2(H/2-y,W/2-x)+(this.rn()-.5))}
+ start(){if(this.run||!this.o.shape)return;if(this.done||this.t)this.reset();this.run=true}
+ fl(x,y){this.X.push({x,y,t:0})}lb(s,x,y,c){this.L.push({s,x,y,c,t:0})}
+ fx(){this.X.forEach(x=>x.t++);this.X=this.X.filter(x=>x.t<16);this.L.forEach(l=>l.t++);this.L=this.L.filter(l=>l.t<55);this.G.forEach(g=>g.t++);this.G=this.G.filter(g=>g.t<22);this.P.forEach(p=>p.sh>0&&p.sh--)}
+ // Deteksi tabrakan: H+ menabrak CO3 di permukaan terluar -> CO3 dihapus, muncul gelembung CO2 naik lurus ke atas (sumbu Y)
+ hit(m,p,nx,ny){this.n.c++;m.cd=10;this.fl(p.x+nx*R,p.y+ny*R);
+  if(m.k=='A'&&p.t=='CO3'&&p.ex){this.n.e++;this.n.p++;this.P.forEach(q=>{if(q.t=='Ca'&&Math.hypot(q.x-p.x,q.y-p.y)<SP*1.25)q.open=1});this.P.remove(p);m.dead=1;this.F.push({x:p.x,y:p.y,vy:-1.3});
+   this.lb('2H⁺ + CO₃²⁻ → H₂O + CO₂',p.x,p.y-18,'#7b5ea7');if(!this.closing)this.nw.push(this.sp('A'),this.sp('B'))}
+  else this.lb('TIDAK EFEKTIF',m.x+nx*12,m.y+ny*12,'#12355b')}
+ step(){const o=this.o,P=this.P,nw=this.nw=[];this.t++;if(this.t>=o.dur||(o.react&&!P.length))this.closing=true;this.fx();
+  // Ca di sekitar CO3 yang sudah bereaksi ikut larut (CaCl2) sehingga lapisan dalam terbuka bertahap
+  if(o.react)P.filter(p=>p.t=='Ca'&&p.open&&p.ex&&this.rn()<.06).forEach(p=>{P.remove(p);this.G.push({x:p.x,y:p.y,t:0})});
+  for(const m of this.M){
+   const C=P;if(C.length){let b=C[0],bd=1e9;C.forEach(c=>{const d=Math.hypot(c.x-m.x,c.y-m.y);if(d<bd){bd=d;b=c}});m.vx+=(b.x-m.x)/bd*.0015;m.vy+=(b.y-m.y)/bd*.0015}
+   m.vx+=(this.rn()-.5)*.05;m.vy+=(this.rn()-.5)*.05;const s=Math.hypot(m.vx,m.vy)||1,f=1+(1.0-s)/s*.1;m.vx*=f;m.vy*=f;m.x+=m.vx;m.y+=m.vy;m.cd--;
+   if(m.x<12){m.x=12;m.vx=Math.abs(m.vx)}if(m.x>W-12){m.x=W-12;m.vx=-Math.abs(m.vx)}if(m.y<12){m.y=12;m.vy=Math.abs(m.vy)}if(m.y>H-12){m.y=H-12;m.vy=-Math.abs(m.vy)}
+   for(const p of P){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy)||1;if(d<R+CR){const nx=dx/d,ny=dy/d;m.x=p.x+nx*(R+CR);m.y=p.y+ny*(R+CR);const dt=m.vx*nx+m.vy*ny;if(dt<0){m.vx-=2*dt*nx;m.vy-=2*dt*ny}p.sh=10;if(o.react&&m.cd<=0&&!this.closing)this.hit(m,p,nx,ny);break}}}
+  this.M=this.M.filter(z=>!z.dead).concat(nw);
+  this.F.forEach(f=>f.y+=f.vy);this.F=this.F.filter(f=>f.y>-14); // CO2 hilang di batas atas kanvas
+  if(this.closing&&!this.F.length){this.run=false;this.done=true;o.done&&o.done(this)}}
+ frame(ts){if(!this.cv.offsetParent){this.last=0;return}if(!this.last)this.last=ts;let d=ts-this.last;this.last=ts;if(d>100)d=100;this.acc+=d;
+  while(this.acc>=16.67){this.acc-=16.67;if(this.run)this.step();else this.fx()}this.draw()}
+ draw(){const c=this.c;c.setTransform(2,0,0,2,0,0);c.fillStyle=this.o.trail&&!this.clr?'rgba(251,254,255,.2)':'#fbfeff';this.clr=0;c.fillRect(0,0,W,H);
+  if(!this.o.shape){c.fillStyle='#7a8fa3';c.font='700 20px sans-serif';c.textAlign='center';c.fillText('Pilih kondisi di sebelah kiri',W/2,H/2);return}
+  drawSolid(c,this.P);this.G.forEach(g=>{c.globalAlpha=.6*(1-g.t/22);c.fillStyle='#2f80d0';c.beginPath();c.arc(g.x,g.y,R+g.t*.3,0,7);c.fill();c.globalAlpha=1});
+  this.M.forEach(m=>dm(c,m.k,m.x,m.y,0));this.F.forEach(f=>dm(c,'P',f.x,f.y,0));
+  this.X.forEach(x=>{const k=1-x.t/16;c.fillStyle=`rgba(244,196,48,${.7*k})`;c.beginPath();c.arc(x.x,x.y,5+x.t*1.1,0,7);c.fill();c.strokeStyle=`rgba(230,170,20,${k})`;c.lineWidth=2;
+   for(let i=0;i<8;i++){const a=i*.785;c.beginPath();c.moveTo(x.x+Math.cos(a)*(8+x.t),x.y+Math.sin(a)*(8+x.t));c.lineTo(x.x+Math.cos(a)*(14+x.t*1.5),x.y+Math.sin(a)*(14+x.t*1.5));c.stroke()}});
+  this.L.forEach(l=>{c.globalAlpha=1-l.t/55;c.font='800 12px sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='#fff';c.strokeText(l.s,l.x,l.y-l.t*.4);c.fillStyle=l.c;c.fillText(l.s,l.x,l.y-l.t*.4);c.globalAlpha=1})}}
+const sz=new Sim($('#zlc'));
+function loop(ts){requestAnimationFrame(loop);sims.forEach(s=>s.frame(ts))}
+requestAnimationFrame(loop);
+const MC={};
+function mkRock(sh){const o=document.createElement('canvas');o.width=W*2;o.height=H*2;const c=o.getContext('2d');c.setTransform(2,0,0,2,0,0);
+ let s=sh=='bulk'?17:43;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fbfeff');g.addColorStop(1,'#e6f1f6');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const sg=c.createRadialGradient(300,322,10,300,322,230);sg.addColorStop(0,'rgba(18,53,91,.28)');sg.addColorStop(1,'rgba(18,53,91,0)');c.save();c.translate(0,322);c.scale(1,.1);c.translate(0,-322);c.fillStyle=sg;c.beginPath();c.arc(300,322,230,0,7);c.fill();c.restore();
+ if(sh=='bulk'){
+  const n=11,pts=[];for(let i=0;i<n;i++){const a=i/n*6.283+.2+(r()-.5)*.4,k=.7+r()*.42;pts.push([300+Math.cos(a)*178*k,Math.min(316,224+Math.sin(a)*106*k)])}
+  const path=()=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()};
+  c.save();path();const bg=c.createLinearGradient(140,90,470,320);bg.addColorStop(0,'#efeadb');bg.addColorStop(.55,'#d8d1bd');bg.addColorStop(1,'#b3ab96');c.fillStyle=bg;c.fill();c.clip();
+  const ox=300,oy=212;
+  pts.forEach((p,i)=>{const q=pts[(i+1)%n],ang=Math.atan2((p[1]+q[1])/2-oy,(p[0]+q[0])/2-ox),lit=Math.cos(ang+2.35);c.fillStyle=lit>0?'rgba(255,253,244,'+(lit*.3)+')':'rgba(62,50,36,'+(-lit*.34)+')';c.beginPath();c.moveTo(ox+(r()-.5)*50,oy+(r()-.5)*36);c.lineTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.closePath();c.fill();c.strokeStyle='rgba(70,58,44,.16)';c.lineWidth=1;c.stroke()});
+  for(let i=0;i<9;i++){const y0=104+i*25+r()*9,th=5+r()*11;c.fillStyle=r()<.5?'rgba(130,112,82,'+(.07+r()*.09)+')':'rgba(255,255,248,'+(.1+r()*.12)+')';c.beginPath();for(let x=100;x<=500;x+=20)c.lineTo(x,y0+Math.sin(x/41+i*1.9)*6+(r()-.5)*2.5);for(let x=500;x>=100;x-=20)c.lineTo(x,y0+th+Math.sin(x/37+i*1.3)*6+(r()-.5)*2.5);c.closePath();c.fill()}
+  for(let i=0;i<3;i++){const x=150+r()*300,y=120+r()*170,g=c.createRadialGradient(x,y,4,x,y,50+r()*40);g.addColorStop(0,'rgba(150,120,70,.2)');g.addColorStop(1,'rgba(150,120,70,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+  for(let i=0;i<9000;i++){const x=100+r()*400,y=85+r()*245,z=.4+r()*1.2,d=r()<.55;c.fillStyle=d?'rgba('+(80+r()*40|0)+','+(70+r()*30|0)+','+(55+r()*25|0)+','+(.15+r()*.3)+')':'rgba(255,255,250,'+(.25+r()*.45)+')';c.fillRect(x,y,z,z)}
+  for(let i=0;i<46;i++){const x=125+r()*350,y=105+r()*215,rx=1.5+r()*4.5,ry=1+r()*3;c.fillStyle='rgba(70,58,44,.42)';c.beginPath();c.ellipse(x,y,rx,ry,r()*3,0,7);c.fill();c.fillStyle='rgba(255,255,250,.6)';c.beginPath();c.ellipse(x+.7,y+ry*.75,rx*.8,ry*.3,0,0,7);c.fill()}
+  for(let i=0;i<9;i++){const x=140+r()*320,y=115+r()*190,rr=4+r()*7,a0=r()*6.283;c.lineWidth=1.3;c.strokeStyle='rgba(255,255,250,.65)';c.beginPath();c.arc(x,y,rr,a0,a0+2.6);c.stroke();c.strokeStyle='rgba(95,80,60,.5)';c.beginPath();c.arc(x+.8,y+.8,rr,a0,a0+2.6);c.stroke();c.beginPath();c.arc(x,y,rr*.55,a0+.4,a0+2.2);c.stroke()}
+  for(let i=0;i<5;i++){let x=150+r()*300,y=105+r()*190;c.strokeStyle='rgba(60,50,38,.6)';c.lineWidth=.9+r()*.8;c.beginPath();c.moveTo(x,y);for(let k=0;k<10;k++){x+=(r()-.4)*18;y+=r()*13;c.lineTo(x,y)}c.stroke();c.strokeStyle='rgba(255,255,250,.4)';c.lineWidth=.7;c.stroke()}
+  const sh2=c.createRadialGradient(245,160,30,300,225,225);sh2.addColorStop(0,'rgba(255,255,255,.14)');sh2.addColorStop(.6,'rgba(0,0,0,0)');sh2.addColorStop(1,'rgba(55,44,32,.42)');c.fillStyle=sh2;c.fillRect(0,0,W,H);
+  c.restore();path();c.strokeStyle='rgba(66,56,44,.72)';c.lineWidth=1.8;c.lineJoin='miter';c.stroke();
+  c.strokeStyle='rgba(255,255,250,.5)';c.lineWidth=1.4;c.beginPath();for(let i=0;i<4;i++){const p=pts[i],q=pts[i+1];c.moveTo(p[0]+1,p[1]+1.5);c.lineTo(q[0]+1,q[1]+1.5)}c.stroke();
+  for(let i=0;i<6;i++){const x=120+r()*360,y=312+r()*14,sz=3+r()*6;c.fillStyle='rgba(18,53,91,.15)';c.beginPath();c.ellipse(x+2,y+sz*.5,sz*1.1,sz*.3,0,0,7);c.fill();c.fillStyle='#ddd6c4';c.strokeStyle='rgba(80,68,52,.6)';c.lineWidth=.8;c.beginPath();for(let k=0;k<5;k++){const a=k/5*6.283+r()*.5,d=sz*(.6+r()*.5);k?c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d*.7):c.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d*.7)}c.closePath();c.fill();c.stroke()}
+ }else{
+  const gy=316,hh=x=>128*Math.pow(Math.max(0,1-Math.pow(x/215,2)),1.15),G=[];
+  for(let i=0;i<9000;i++){const x=(r()-.5)*430,t=hh(x);if(t<2)continue;G.push([x,gy-Math.pow(r(),.8)*t,.9+r()*2.1,r()*3,r()])}
+  G.sort((a,b)=>a[1]-b[1]);const pal=['#fbf9f3','#f1eee4','#e6e2d4','#d9d4c4','#ffffff','#cfc9b8'];
+  G.forEach(q=>{const x=300+q[0],sd=Math.min(1,(Math.abs(q[0])/215)*.6+(q[1]-(gy-128))/260*.25);c.fillStyle=pal[Math.min(5,Math.floor((q[4]*.55+sd*.55)*6))];c.strokeStyle='rgba(110,98,80,.38)';c.lineWidth=.45;c.beginPath();c.ellipse(x,q[1],q[2],q[2]*(.65+q[4]*.3),q[3],0,7);c.fill();c.stroke()});
+  c.save();c.beginPath();c.moveTo(85,gy);for(let x=-215;x<=215;x+=5)c.lineTo(300+x,gy-hh(x));c.lineTo(515,gy);c.closePath();c.clip();
+  const sl=c.createLinearGradient(190,180,450,320);sl.addColorStop(0,'rgba(255,255,255,.2)');sl.addColorStop(1,'rgba(80,68,50,.26)');c.fillStyle=sl;c.fillRect(0,0,W,H);c.restore();
+  for(let i=0;i<260;i++){const x=300+(r()-.5)*470,y=gy-2+r()*14;if(hh(x-300)>8&&y<gy)continue;c.fillStyle=pal[Math.floor(r()*5)];c.strokeStyle='rgba(110,98,80,.35)';c.lineWidth=.4;c.beginPath();c.arc(x,y,.7+r()*1.3,0,7);c.fill();c.stroke()}
+ }
+ return o}
+function macro(cv,sh){cv.width=W*2;cv.height=H*2;if(!MC[sh])MC[sh]=mkRock(sh);cv.getContext('2d').drawImage(MC[sh],0,0)}
+/* satu satuan CaCO3 (model bola-batang): Ca (merah) di atas, C (oranye) di tengah, 3 atom O (biru) */
+function mol(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineCap='round';
+ const A=[0,-27],O=[[-25,17],[3,31],[27,8]];
+ [A,...O].forEach(q=>{c.strokeStyle='#8e9aa5';c.lineWidth=7;c.beginPath();c.moveTo(0,0);c.lineTo(q[0],q[1]);c.stroke();c.strokeStyle='#e6ecf0';c.lineWidth=3;c.beginPath();c.moveTo(-1,-1);c.lineTo(q[0]-1,q[1]-1);c.stroke()});
+ const b=(q,r,c1,c2,t)=>{ball(c,q[0],q[1],r,c1,c2);c.strokeStyle='rgba(18,53,91,.45)';c.lineWidth=1;c.beginPath();c.arc(q[0],q[1],r,0,7);c.stroke();lab(c,t,q[0],q[1],10,'#fff')};
+ b(A,11,'#ff8a80','#b71c1c','Ca');b([0,0],9,'#ffd27a','#e8760a','C');O.forEach(q=>b(q,9,'#86b9ee','#17457f','O'));c.restore()}
+function drawCaCO3(c,sh){const s=.8,G=[];
+ if(sh=='bulk'){const g=[];for(let i=0;i<7;i++)for(let j=0;j<4;j++)g.push([300+(i-3)*64,190+(j-1.5)*70]);G.push(g)}
+ else{const D=[[1,0],[1,1],[1,-1]];for(let r=0;r<3;r++)for(let q=0;q<5;q++){const k=r*5+q;if(k==12)continue;const d=D[(k+r)%3],cx=60+q*120,cy=70+r*120,oy=d[1]*17;G.push([[cx-28,cy-oy],[cx+28,cy+oy]])}}
+ G.forEach(g=>{const x0=Math.min(...g.map(u=>u[0]))-30,x1=Math.max(...g.map(u=>u[0]))+30,y0=Math.min(...g.map(u=>u[1]))-35,y1=Math.max(...g.map(u=>u[1]))+37;
+  c.fillStyle='rgba(47,128,208,.07)';c.strokeStyle='rgba(18,53,91,.28)';c.lineWidth=1.5;c.beginPath();c.roundRect(x0,y0,x1-x0,y1-y0,12);c.fill();c.stroke()});
+ G.forEach(g=>g.forEach(u=>mol(c,u[0],u[1],s)))}
+function still(cv,sh,z){if(!z)return macro(cv,sh);cv.width=W*2;cv.height=H*2;const c=cv.getContext('2d');c.setTransform(2,0,0,2,0,0);c.fillStyle='#fbfeff';c.fillRect(0,0,W,H);drawCaCO3(c,sh)}
+function z5(z){zm=z;if(z)S.zv=1;still($('#v1'),'bulk',z);still($('#v2'),'powder',z);$('#leg5').classList.toggle('hide',!z);
+ $('#s5a').textContent=z?'banyak CaCO₃ menyatu rapat':'satu batu kapur utuh';$('#s5b').textContent=z?'CaCO₃ terpecah kecil-kecil':'batu kapur yang dihaluskan';
+ $('#zb').textContent=z?'↩ KEMBALI KE TAMPILAN BIASA':'🔍 LIHAT STRUKTUR PARTIKEL';$('#zc').textContent=z?'Satu satuan CaCO₃ terdiri dari 1 atom Ca (merah), 1 atom C (oranye), dan 3 atom O (biru). Bongkahan = banyak satuan menyatu rapat; serbuk = kelompok-kelompok kecil yang terpisah.':'Batu kapur adalah senyawa CaCO₃ (kalsium karbonat). Kedua bentuk memiliki massa yang sama.';upd()}
+const SEEDS={bulk:[7919,31676,39595,47514,87109,95028,126704,142542],powder:[7919,95028,102947,110866,118785,142542,205894,229651]},pk=sh=>SEEDS[sh][Math.floor(Math.random()*SEEDS[sh].length)];
+function upd(){updX();const g=id=>$(id).value.trim();
+ $('#n2').disabled=!(g('#nm')&&g('#kl'));$('#n5').disabled=!(S.pred&&S.zv&&g('#why').length>=10);
+ [3,4].forEach(n=>{const c=$$('#p'+n+' .fc'),k=c.filter(b=>b.dataset.o).length;$('#n'+n).disabled=k<c.length;$('#k'+n).textContent=k<c.length?`Klik semua kartu untuk lanjut (${k}/${c.length})`:''});
+ $('#k5').textContent=$('#n5').disabled?(!S.zv?'Klik LIHAT STRUKTUR PARTIKEL dulu':!S.pred?'Pilih jawabanmu dulu':'Tulis alasan prediksimu (min. 10 huruf)'):'';
+ $('#fin').disabled=!(g('#a1').length>=15&&g('#a2').length>=15);$('#k9').textContent=$('#fin').disabled?'Selesaikan kedua analisis (min. 15 huruf)':''}
+function go(n){cur=n;$$('.pg').forEach(p=>p.classList.toggle('on',p.id=='p'+n));$('#p'+n).scrollTop=0;$$('.who').forEach(e=>e.textContent=S.nama?'Halo, '+S.nama:'');if(n==5)z5(zm);if(n==12)labEnter();if(n==14)zdat();if(n==9)anaDat();if(n==13)evEnter();if(n==15)$('#evs2').textContent=E.score;upd()}
+$$('.hd').forEach(h=>{const n=+h.parentNode.id.slice(1);h.innerHTML=M(44)+`<h2>${h.dataset.t}</h2><div class="r"><span class="who"></span><div class="pb"><i style="width:${(ORDER.indexOf(n)+1)/ORDER.length*100}%"></i></div>${ORDER.indexOf(n)+1}/${ORDER.length}</div>`});
+$$('.mas').forEach(e=>e.innerHTML=M(+e.dataset.s));
+$$('.fc').forEach(b=>b.onclick=()=>{b.querySelector('p').classList.toggle('hide');b.dataset.o=1;upd()});
+$$('.q').forEach(q=>q.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;$$('.opt',q);[...q.querySelectorAll('.opt')].forEach(x=>x.classList.toggle('sel',x==b));S[q.dataset.q]=b.dataset.v;upd()});
+$('#n1').onclick=()=>go(2);$('#n2').onclick=()=>{S.nama=$('#nm').value.trim();S.kelas=$('#kl').value.trim();go(3)};
+$('#n3').onclick=()=>go(10);$('#n4').onclick=()=>go(5);$('#n5').onclick=()=>{S.why=$('#why').value;T('Prediksi tersimpan');go(12)};
+$('#nm').oninput=$('#kl').oninput=$('#why').oninput=$('#a1').oninput=$('#a2').oninput=upd;$('#zb').onclick=()=>z5(!zm);
+$('#fin').onclick=()=>{S.a1=$('#a1').value;S.a2=$('#a2').value;go(13)};
+$('#fin2').onclick=()=>go(15);
+$('#fin3').onclick=()=>{$('#endn').textContent=S.nama?`Kerja bagus, ${S.nama}!`:'';$('#ends').textContent='Nilai Uji Kompetensi: '+E.score+' / 100';$('#end').style.display='flex';send()};
+/* tombol KEMBALI: halaman sebelumnya; tombol LANJUT tetap terkunci sampai tugas selesai */
+ORDER.forEach((n,i)=>{if(!i)return;const b=document.createElement('button');b.className='btn s bk';b.textContent='← KEMBALI';b.onclick=()=>go(ORDER[i-1]);$('#p'+n+' .ft').prepend(b)});
+/* ===== KIRIM KE GOOGLE SHEETS ===== */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbzN0MxJCJNeTtKkZqqAustGbIem37ZPSabKMlbrLXb0GxEDajgr5fsPULiv_dpSbp6u8Q/exec'; // <- tempel URL aplikasi web Apps Script di antara tanda kutip
+const sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),NM={bulk:'Bongkahan',powder:'Serbuk'},CN={f:'frekuensi tumbukan',e:'tumbukan efektif'};
+function payload(){const g=k=>{const d=ZD[k]||{f:0,e:0,p:0};return[d.f,d.e,d.p]},b=g('A'),p=g('B');
+ return{id:sid,waktu:new Date().toLocaleString('id-ID'),nama:S.nama||'',kelas:S.kelas||'',prediksi:NM[S.pred]||'',alasan:S.why||'',bulk:b,powder:p,q1:'',q2:'',q3:'',susunan:'',penjelasan:S.a2||'',kesimpulan:S.a1||'',orientasi:S.ori||'',alasanOrientasi:S.oriWhy||'',labPrediksi:S.lp?('Gelas '+S.lp):'',labPenjelasan:S.lex||'',nilaiPG:E.score,benar:E.ok||0,jawabanArr:QS.map((_,i)=>E.a[i]==null?'-':'ABCD'[E.a[i]]),skorArr:QS.map((q,i)=>E.a[i]===q.k?1:0),alasanArr:QS.map((_,i)=>$('#r'+i)?$('#r'+i).value:''),jawabanPG:QS.map((_,i)=>E.a[i]==null?'-':'ABCD'[E.a[i]]).join(','),alasanPG:QS.map((_,i)=>'No'+(i+1)+': '+($('#r'+i)?$('#r'+i).value:'')).join(' | ')}}
+async function send(){const st=$('#sts'),rt=$('#rt');rt.classList.add('hide');
+ if(!SHEET_URL){st.textContent='Pengiriman ke spreadsheet belum diaktifkan.';return}
+ st.textContent='Mengirim hasil...';
+ try{const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload())});const t=await r.text();let j;try{j=JSON.parse(t)}catch(_){throw new Error('balasan bukan dari skrip: '+t.replace(/<[^>]*>|\s+/g,' ').trim().slice(0,70))}if(!j.ok)throw new Error(j.error||'skrip menolak data');st.textContent='Hasilmu sudah terkirim ✓'}
+ catch(e){
+  if(e instanceof TypeError){try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload())});st.textContent='Data sudah dikirim, tetapi balasannya tidak terbaca. Cek tab Hasil di spreadsheet. Jika kosong, periksa pengaturan akses skrip (harus Siapa saja).';rt.classList.remove('hide');return}catch(_){}}
+  st.textContent='Hasil belum terkirim ('+(e&&e.message?e.message:'tidak ada sambungan')+'). Periksa internet, lalu coba lagi.';rt.classList.remove('hide')}}
+$('#rt').onclick=send;
+
+/* ===== COVER ANIMASI (menyesuaikan ukuran layar) ===== */
+(function(){const cv=$('#hero'),c=cv.getContext('2d');let HW=1280,HH=720,D=1;
+const ions=[...Array(34)].map((_,i)=>({k:i%2?'A':'B',x:0,y:0,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7,z:.9+Math.random()*.9,a:.35+Math.random()*.3}));
+const bub=[...Array(14)].map(()=>({x:0,y:0,v:.4+Math.random()*.7,p:Math.random()*6,z:.8+Math.random()*1.1}));
+function rs(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;D=Math.min(2,window.devicePixelRatio||1);HW=r.width;HH=r.height;cv.width=Math.round(HW*D);cv.height=Math.round(HH*D);
+ ions.forEach(p=>{p.x=Math.random()*HW;p.y=Math.random()*HH});bub.forEach(b=>{b.x=Math.random()*HW;b.y=Math.random()*HH})}
+window.heroRs=rs;rs();
+function frame(ts){requestAnimationFrame(frame);if(cur!=1)return;if(Math.abs(cv.clientWidth-HW)>1||Math.abs(cv.clientHeight-HH)>1)rs();const t=ts/1000;
+ const g=c.createLinearGradient(0,0,0,HH);g.addColorStop(0,'#f4fbfd');g.addColorStop(1,'#c4e6ee');c.setTransform(D,0,0,D,0,0);c.fillStyle=g;c.fillRect(0,0,HW,HH);
+ c.fillStyle='rgba(15,139,141,.06)';[[.125,.17,150],[.875,.24,190],[.5,.97,260]].forEach(q=>{c.beginPath();c.arc(q[0]*HW,q[1]*HH,q[2],0,7);c.fill()});
+ ions.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=HW+20;if(p.x>HW+20)p.x=-20;if(p.y<-20)p.y=HH+20;if(p.y>HH+20)p.y=-20;c.save();c.translate(p.x,p.y);c.scale(p.z,p.z);dm(c,p.k,0,0,0,p.a);c.restore()});
+ bub.forEach(b=>{b.y-=b.v;if(b.y<-30){b.y=HH+30;b.x=Math.random()*HW}c.save();c.translate(b.x+Math.sin(t*1.5+b.p)*10,b.y);c.scale(b.z,b.z);dm(c,'P',0,0,0,.7);c.restore()});
+ for(let k=0;k<2;k++){c.beginPath();c.moveTo(0,HH);for(let x=0;x<=HW+20;x+=20)c.lineTo(x,HH-30-k*14+Math.sin(x/110+t*(1.4+k*.5)+k*2)*9);c.lineTo(HW+20,HH);c.closePath();c.fillStyle=k?'rgba(15,139,141,.35)':'rgba(95,196,192,.55)';c.fill()}}
+requestAnimationFrame(frame)})();
+
+/* ===== ORIENTASI, MATERI ===== */
+$('#n10').onclick=()=>{S.oriWhy=$('#ow').value;go(4)};$('#ow').oninput=upd;
+/* ===== LAB VIRTUAL CaCO3 + HCl: tingkat partikel langsung di dalam gelas beaker ===== */
+const LB={A:{k:'bulk',T:50},B:{k:'powder',T:40}},LZ={A:0,B:0},ZD={A:null,B:null},BR=7,BS=14,BX0=49,BX1=241,BY0=74,BY1=253,DROP=40;
+function lex(L){L.P.forEach(p=>p.ex=L.P.filter(q=>q!==p&&Math.hypot(q.x-p.x,q.y-p.y)<BS*1.25).length<4)}
+function lgrid(L){const g=(c,r,cx,cy,an,par)=>{const co=Math.cos(an),si=Math.sin(an);for(let i=0;i<c;i++)for(let j=0;j<r;j++){const u=i-(c-1)/2,v=j-(r-1)/2;L.P.push({x:cx+(u*co-v*si)*BS,y:cy+(u*si+v*co)*BS,t:(i+j+par)%2?'CO3':'Ca',cl:0,h:0,ex:false})}};
+ if(L.k=='bulk')g(5,4,145,223,0,0);
+ else[[72,230,.15],[118,232,-.18],[164,230,.1],[210,232,-.12],[141,188,.18]].forEach((q,i)=>g(2,2,q[0],q[1],q[2],i%2));
+ L.tot=L.P.length;lex(L)}
+function lion(L,k,al){let x,y,n=0;do{x=BX0+14+Math.random()*(BX1-BX0-28);y=BY0+14+Math.random()*(BY1-BY0-28)}while(++n<40&&L.P.some(p=>Math.hypot(p.x-x,p.y-y)<BR+16));const a=Math.random()*6.28;return{k,x,y,vx:Math.cos(a)*.7,vy:Math.sin(a)*.7,cd:0,al:al==null?0:al}}
+function lnew(k){if(k=='A'){const tb=37+Math.random()*6,ta=tb+3+Math.random()*(47-tb-3);LB.A.T=ta;LB.B.T=tb}const L=LB[k];Object.assign(L,{q:[],added:0,d:0,t:0,fb:0,P:[],M:[],C:[],F:[],X:[],Lb:[],n:{c:0,e:0,p:0,cc:0},prog:0,done:0,tot:0});LZ[k]=0;ZD[k]=null;lgrid(L);for(let i=0;i<24;i++)L.M.push(lion(L,'A',1))}
+function lstep(k){const L=LB[k];L.X.forEach(x=>x.t++);L.X=L.X.filter(x=>x.t<16);L.Lb.forEach(l=>l.t++);L.Lb=L.Lb.filter(l=>l.t<60);
+ if(L.added&&L.d<DROP){L.d++;if(L.d==DROP)L.M.forEach(m=>{if(L.P.some(p=>Math.hypot(p.x-m.x,p.y-m.y)<BR+10)){const n=lion(L,m.k,1);m.x=n.x;m.y=n.y}})}
+ const act=L.added&&L.d>=DROP&&!L.done;if(act)L.t++;
+ const sec=L.t/60,tg=L.tot*Math.min(1,sec/(L.T-3)),nw=[];
+ const co2=(x,y)=>{L.F.push({x,y,vy:-(.8+Math.random()*.4),ph:Math.random()*6});L.n.p++};
+ const hit=(m,p,nx,ny)=>{L.n.c++;m.cd=10;L.X.push({x:p.x+nx*BR,y:p.y+ny*BR,t:0});const gate=L.prog+1<=tg;
+  if(gate&&p.ex&&m.k=='A'&&p.t=='CO3'){L.n.e++;m.dead=1;if(!p.h)p.h=1;else{L.prog++;L.P.splice(L.P.indexOf(p),1);lex(L);co2(p.x,p.y);L.Lb.push({s:'Tumbukan efektif!',x:p.x,y:p.y-26,c:'#c2410c',t:0},{s:'CO₂ + H₂O terbentuk',x:p.x,y:p.y-14,c:'#2f6f9f',t:0})}}};
+ if(act)L.P.filter(p=>p.t=='Ca'&&!L.P.some(q=>q.t=='CO3'&&Math.hypot(q.x-p.x,q.y-p.y)<BS*1.25)).forEach(p=>{if(Math.random()<.05){L.P.splice(L.P.indexOf(p),1);lex(L);L.prog++;L.C.push({x:p.x,y:p.y,vx:0,vy:0,al:0});L.n.cc++;L.Lb.push({s:'Ca²⁺ terlepas',x:p.x,y:p.y-14,c:'#2f80d0',t:0})}});
+ for(const m of L.M){const r=m.k=='A'?5.6:7;if(!L.done&&m.al<1)m.al=Math.min(1,m.al+.05);
+  if(act&&L.P.length){let b=L.P[0],bd=1e9;L.P.forEach(c=>{const d=Math.hypot(c.x-m.x,c.y-m.y);if(d<bd){bd=d;b=c}});m.vx+=(b.x-m.x)/bd*.0025;m.vy+=(b.y-m.y)/bd*.0025}
+  m.vx+=(Math.random()-.5)*.04;m.vy+=(Math.random()-.5)*.04;const s=Math.hypot(m.vx,m.vy)||1,f=1+(.7-s)/s*.1;m.vx*=f;m.vy*=f;m.x+=m.vx;m.y+=m.vy;m.cd--;
+  if(m.x<BX0+r){m.x=BX0+r;m.vx=Math.abs(m.vx)}if(m.x>BX1-r){m.x=BX1-r;m.vx=-Math.abs(m.vx)}if(m.y<BY0+r){m.y=BY0+r;m.vy=Math.abs(m.vy)}if(m.y>BY1-r){m.y=BY1-r;m.vy=-Math.abs(m.vy)}
+  if(act)for(const p of L.P){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy)||1;if(d<BR+r){const nx=dx/d,ny=dy/d;m.x=p.x+nx*(BR+r);m.y=p.y+ny*(BR+r);const dt=m.vx*nx+m.vy*ny;if(dt<0){m.vx-=2*dt*nx;m.vy-=2*dt*ny}if(m.cd<=0)hit(m,p,nx,ny);break}}}
+ L.M=L.M.filter(z=>!z.dead).concat(nw);L.q.forEach(o=>o.t--);L.q.filter(o=>o.t<=0).forEach(o=>L.M.push(lion(L,o.k)));L.q=L.q.filter(o=>o.t>0);
+ if(act&&sec>L.T+3&&L.P.length){L.P.forEach(p=>{if(p.t=='CO3')co2(p.x,p.y);else{L.C.push({x:p.x,y:p.y,vx:0,vy:0,al:0});L.n.cc++}});L.P=[];L.prog=L.tot}
+ L.C.forEach(q=>{q.al=Math.min(1,q.al+.04);q.vx+=(Math.random()-.5)*.03;q.vy+=(Math.random()-.5)*.03;const s=Math.hypot(q.vx,q.vy)||1,f=1+(.3-s)/s*.1;q.vx*=f;q.vy*=f;q.x+=q.vx;q.y+=q.vy;
+  if(q.x<BX0+14){q.x=BX0+14;q.vx=Math.abs(q.vx)}if(q.x>BX1-14){q.x=BX1-14;q.vx=-Math.abs(q.vx)}if(q.y<BY0+8){q.y=BY0+8;q.vy=Math.abs(q.vy)}if(q.y>BY1-8){q.y=BY1-8;q.vy=-Math.abs(q.vy)}
+  for(const p of L.P){const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;if(d<BR+10){q.x=p.x+dx/d*(BR+10);q.y=p.y+dy/d*(BR+10)}}});
+ for(let i=0;i<L.C.length;i++)for(let j=i+1;j<L.C.length;j++){const a=L.C[i],b=L.C[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;if(d<20){const f=(20-d)/20*.5;a.x-=dx/d*f;a.y-=dy/d*f;b.x+=dx/d*f;b.y+=dy/d*f}}
+ L.F.forEach(f=>{f.y+=f.vy;f.x+=Math.sin(f.y*.1+f.ph)*.35});L.F=L.F.filter(f=>f.y>BY0+2);
+ if(act&&!L.P.length){L.done=1;LZ[k]=1;const s=L.t/60;ZD[k]={f:+(L.n.c/s).toFixed(1),e:+(L.n.e/s).toFixed(1),p:L.n.p,tm:+s.toFixed(1)};upd()}
+ if(L.done){L.M.forEach(m=>m.al-=.03);L.M=L.M.filter(m=>m.al>0)}}
+function dcc(c,x,y,al){c.globalAlpha=al;ball(c,x,y,7,'#8cc4f5','#2f80d0');c.strokeStyle='rgba(18,53,91,.6)';c.lineWidth=.9;c.beginPath();c.arc(x,y,7,0,7);c.stroke();lab(c,'Ca²⁺',x,y,5.5,'#fff');c.globalAlpha=1}
+function lcup(k){const L=LB[k],c=$('#lc'+k).getContext('2d');c.setTransform(2,0,0,2,0,0);const bg=c.createLinearGradient(0,0,0,270);bg.addColorStop(0,'#f7fcff');bg.addColorStop(1,'#dff0f7');c.fillStyle=bg;c.fillRect(0,0,290,270);c.fillStyle='rgba(18,53,91,.14)';c.beginPath();c.ellipse(145,262,108,7,0,0,7);c.fill();
+ const lg=c.createLinearGradient(0,72,0,253);lg.addColorStop(0,'#d9f3fc');lg.addColorStop(1,'#7cc8e6');c.fillStyle=lg;c.fillRect(47,72,196,181);c.fillStyle='rgba(255,255,255,.7)';c.fillRect(47,72,196,4);
+ const fall=L.added&&L.d<DROP?-(1-Math.pow(L.d/DROP,2))*200:0;
+ if(L.added)L.P.forEach(p=>{const ca=p.t=='Ca',x=p.x,y=p.y+fall;ball(c,x,y,BR-.5,ca?'#8cc4f5':'#d0d8df',ca?'#2f80d0':'#7d8b98');c.strokeStyle=p.ex?'#12355b':'rgba(18,53,91,.3)';c.lineWidth=p.ex?1.3:.9;c.beginPath();c.arc(x,y,BR-.5,0,7);c.stroke();lab(c,ca?'Ca':'CO₃',x,y,ca?7:6,'#fff');if(p.h){ball(c,x-BR*.8,y-BR*.8,4,'#ff8a80','#c62828');c.strokeStyle='rgba(18,53,91,.5)';c.lineWidth=.8;c.beginPath();c.arc(x-BR*.8,y-BR*.8,4,0,7);c.stroke()}if(p.cl){ball(c,x+BR*.8,y-BR*.8,4,'#8ee6a5','#1b8a3d');c.strokeStyle='rgba(18,53,91,.5)';c.lineWidth=.8;c.beginPath();c.arc(x+BR*.8,y-BR*.8,4,0,7);c.stroke()}});
+ L.C.forEach(q=>dcc(c,q.x,q.y,q.al));
+ L.M.forEach(m=>{c.save();c.translate(m.x,m.y);c.scale(.7,.7);dm(c,m.k,0,0,0,m.al);c.restore()});
+ L.F.forEach(f=>{c.save();c.translate(f.x,f.y);c.scale(.6,.6);dm(c,'P',0,0,0,1);c.restore()});
+ L.X.forEach(x=>{const q=1-x.t/16;c.fillStyle=`rgba(244,196,48,${.7*q})`;c.beginPath();c.arc(x.x,x.y,3+x.t*.7,0,7);c.fill()});
+ L.Lb.forEach(l=>{c.globalAlpha=1-l.t/60;c.font='800 9px sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#fff';c.strokeText(l.s,l.x,l.y-l.t*.3);c.fillStyle=l.c;c.fillText(l.s,l.x,l.y-l.t*.3);c.globalAlpha=1});
+ c.strokeStyle='#12355b';c.lineWidth=4;c.lineJoin='round';c.lineCap='round';c.beginPath();c.moveTo(38,22);c.lineTo(45,25);c.lineTo(45,248);c.quadraticCurveTo(45,256,53,256);c.lineTo(237,256);c.quadraticCurveTo(245,256,245,248);c.lineTo(245,25);c.lineTo(252,22);c.stroke();
+ c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=4;c.beginPath();c.moveTo(51,40);c.lineTo(51,64);c.stroke();
+ c.strokeStyle='rgba(18,53,91,.55)';c.lineWidth=2;[100,135,170,205].forEach((y,i)=>{c.beginPath();c.moveTo(245,y);c.lineTo(i%2?232:222,y);c.stroke()});
+ if(!L.added){c.font='800 12px sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='#fff';c.strokeText('larutan HCl — belum ada padatan',145,60);c.fillStyle='#5b7186';c.fillText('larutan HCl — belum ada padatan',145,60)}}
+const fm=s=>s.toFixed(1).replace('.',',');
+function lmsg(){['A','B'].forEach(k=>{const L=LB[k];$('#ls'+k).textContent=!L.added?'belum ada padatan':L.d<DROP?'padatan jatuh…':L.done?'CaCO₃ habis':'sisa padatan '+Math.round(100*L.P.length/L.tot)+'%';
+  $('#tm'+k).textContent=(L.done?'✓ Selesai: ':'⏱ Waktu: ')+fm(L.t/60)+' detik';$('#tm'+k).style.color=L.done?'#2e9e4f':'';
+  $('#st'+k).innerHTML=`Tumbukan: <b>${L.n.c}</b> · Efektif: <b>${L.n.e}</b><br>CO₂: <b>${L.n.p}</b> · Ca²⁺: <b>${L.n.cc}</b>`});
+ const a=LB.A,b=LB.B;if(a.done&&b.done&&!a.fb){a.fb=1;const ok=S.lp=='B';
+  $('#lpm').innerHTML=`<b style="color:${ok?'#0b6f72':'#b45309'}">${ok?'✓ Prediksimu tepat.':'Prediksimu belum tepat.'}</b> Gelas B (serbuk) selesai bereaksi dalam <b>${fm(b.t/60)} detik</b>, lebih cepat daripada Gelas A (bongkahan) yang butuh <b>${fm(a.t/60)} detik</b>. Pada serbuk, lebih banyak partikel CaCO₃ yang terpapar sehingga tumbukan dengan H⁺ lebih sering.`;upd()}}
+function labUI(){const p=S.lp,any=LB.A.added||LB.B.added;['A','B'].forEach(k=>{$('#la'+k).disabled=!p||!!LB[k].added});
+ $$('input[name=lp]').forEach(r=>{r.disabled=!!any;r.checked=S.lp==r.value});$('#llk').classList.toggle('hide',!!p)}
+function labEnter(){labUI()}
+$$('input[name=lp]').forEach(r=>r.onchange=()=>{S.lp=r.value;upd()});
+['A','B'].forEach(k=>{$('#la'+k).onclick=()=>{LB[k].added=1;LB[k].d=0;LB[k].t=0;upd()}});
+$('#lrs').onclick=()=>{lnew('A');lnew('B');$('#lpm').innerHTML='';upd()};
+$('#n12').onclick=()=>go(14);$('#lex').oninput=upd;$('#n14').onclick=()=>{S.lex=$('#lex').value;go(9)};
+lnew('A');lnew('B');
+function anaDat(){const a=ZD.A,b=ZD.B,t=(l,x,y)=>`<tr><td style="padding:5px 8px;font-weight:700">${l}</td><td style="padding:5px 8px;text-align:center;font-weight:800;color:var(--td)">${x}</td><td style="padding:5px 8px;text-align:center;font-weight:800;color:var(--td)">${y}</td></tr>`;
+ $('#anD').innerHTML=(a&&b)?`<table style="width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden"><tr style="background:#cfe3ea"><th style="padding:6px 8px;text-align:left">Data simulasi</th><th>Gelas A (bongkahan)</th><th>Gelas B (serbuk)</th></tr>${t('Waktu reaksi selesai (detik)',a.tm,b.tm)}${t('Frekuensi tumbukan (per detik)',a.f,b.f)}${t('Tumbukan efektif (per detik)',a.e,b.e)}</table>`:'<p class="sm">Data simulasi belum tersedia. Kembali ke bagian simulasi untuk menjalankannya.</p>'}
+function zdat(){['A','B'].forEach(k=>{const d=ZD[k];$('#d'+k).innerHTML=d?`<div class="rw">Waktu reaksi selesai (detik)<b>${d.tm}</b></div><div class="rw">Frekuensi tumbukan (per detik)<b>${d.f}</b></div><div class="rw">Tumbukan efektif (per detik)<b>${d.e}</b></div><div class="rw">Gas CO₂ terbentuk<b>${d.p}</b></div>`:'<p class="sm">Belum ada data simulasi.</p>'})}
+let la=0,lt=0;function labLoop(ts){requestAnimationFrame(labLoop);if(!lt)lt=ts;la+=Math.min(100,ts-lt);lt=ts;
+ while(la>=16.67){la-=16.67;if(cur==12){lstep('A');lstep('B')}}
+ if(cur==12){lcup('A');lcup('B');lmsg()}}
+requestAnimationFrame(labLoop);
+/* ===== VITAMIN C: seret (drag) ke dalam gelas ===== */
+(function(){const cv=$('#vc'),c=cv.getContext('2d'),CW=440,CH=350,GX=[40,270],GW=130,GT=80,GB=236,WT=108,TT=[50,30];cv.width=CW*2;cv.height=CH*2;
+ const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),x=p(a),y=p(b);return'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')+')'};
+ const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ let sd=5;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,PL=[...Array(46)].map(()=>{const a=rn()*6.283,d=Math.sqrt(rn())*24;return[Math.cos(a)*d,-Math.abs(Math.sin(a))*d*.45-1,1.5+rn()*1.1]});
+ let it,gr,bub,fr,drag,ox,oy,acc,last,mv;
+ function init(){it=[{x:105,y:300,hx:105,hy:300,s:0,t0:0,vy:0,f:1,el:0},{x:335,y:300,hx:335,hy:300,s:0,t0:0,vy:0,f:1,el:0}];gr=[];bub=[[],[]];fr=[[],[]];drag=-1;acc=0;last=0;txt()}
+ const gp=g=>{const x=GX[g];c.beginPath();c.moveTo(x,GT);c.lineTo(x,GB-16);c.quadraticCurveTo(x,GB,x+16,GB);c.lineTo(x+GW-16,GB);c.quadraticCurveTo(x+GW,GB,x+GW,GB-16);c.lineTo(x+GW,GT)};
+ function step(){const now=performance.now();
+  [0,1].forEach(i=>{const m=it[i];if(m.s==2){m.el=Math.min(TT[i],(now-m.t0)/1000);m.f=1-m.el/TT[i];const f=m.f;
+    if(i==0){const ty=GB-15;if(m.y<ty){m.vy+=.45;if(m.y>WT)m.vy*=.9;m.y=Math.min(ty,m.y+m.vy)}m.x+=(GX[0]+GW/2-m.x)*.12;
+     if(f>0&&m.y>=ty-1&&Math.random()<.16*(.4+.6*f)){const w=27*Math.pow(f,.6);bub[0].push({x:m.x+(Math.random()-.5)*w*1.6,y:m.y-6,r:2+Math.random()*2.3,v:.6+Math.random()*.5,ph:Math.random()*6})}}
+    else{let landed=0;gr.forEach(q=>{if(!q.L){q.vy+=.3;if(q.y>WT)q.vy*=.88;q.y+=q.vy;q.x+=(q.tx-q.x)*.05;if(q.y>=q.ry){q.y=q.ry;q.L=1}}else landed++});
+     if(f>0&&landed>40){const g=1.5*(.3+.7*f);let n=Math.floor(g)+(Math.random()<g%1?1:0);while(n--&&bub[1].length<240)bub[1].push({x:GX[1]+8+Math.random()*(GW-16),y:GB-6-Math.random()*8,r:1.6+Math.random()*2,v:1+Math.random(),ph:Math.random()*6})}}}
+   bub[i]=bub[i].filter(b=>{b.y-=b.v;b.x+=Math.sin(b.y*.08+b.ph)*.4;if(b.y<=WT+2){const lim=i?80:20;if(fr[i].length<lim)fr[i].push({x:Math.min(GX[i]+GW-5,Math.max(GX[i]+5,b.x)),y:WT-1-Math.random()*5,r:b.r*1.2+.8,a:1});return false}return true});
+   if(m.s==2&&m.f<=0)fr[i].forEach(q=>q.a-=.006);fr[i]=fr[i].filter(q=>q.a>0)})}
+ function tab(x,y,s){c.save();c.translate(x,y);c.scale(s,s);const g=c.createRadialGradient(-10,-5,2,0,0,32);g.addColorStop(0,'#ffe9a8');g.addColorStop(1,'#f08a24');c.fillStyle=g;c.strokeStyle='#d9741a';c.lineWidth=2;rr(-27,-10,54,20,10);c.fill();c.stroke();c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;c.beginPath();c.moveTo(-18,-3);c.quadraticCurveTo(0,-7,18,-3);c.stroke();lab(c,'C',0,1,13,'#fff');c.restore()}
+ function dish(x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#e8eef2';c.strokeStyle='#9aa7b2';c.lineWidth=2;c.beginPath();c.ellipse(0,9,40,10,0,0,7);c.fill();c.stroke();c.fillStyle='#f08a24';c.strokeStyle='#d9741a';c.lineWidth=.6;PL.forEach(p=>{c.beginPath();c.arc(p[0],p[1]+3,p[2],0,7);c.fill();c.stroke()});c.restore()}
+ function draw(){c.setTransform(2,0,0,2,0,0);const bg=c.createLinearGradient(0,0,0,CH);bg.addColorStop(0,'#f7fcff');bg.addColorStop(1,'#e3f1f7');c.fillStyle=bg;c.fillRect(0,0,CW,CH);
+  for(let g=0;g<2;g++){const m=it[g],x=GX[g],dis=m.s==2?1-m.f:0,cx=x+GW/2;
+   c.fillStyle='rgba(18,53,91,.13)';c.beginPath();c.ellipse(cx,GB+10,70,6,0,0,7);c.fill();
+   c.save();gp(g);c.closePath();c.clip();const wg=c.createLinearGradient(0,WT,0,GB);wg.addColorStop(0,mix('#d9f3fc','#ffe7a6',dis));wg.addColorStop(1,mix('#9fd6ec','#ffb347',dis));c.fillStyle=wg;c.fillRect(x,WT,GW,GB-WT+2);c.fillStyle='rgba(255,255,255,.65)';c.fillRect(x,WT,GW,3);
+   bub[g].forEach(b=>{c.fillStyle='rgba(255,255,255,.6)';c.strokeStyle='rgba(70,150,200,.9)';c.lineWidth=1;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();c.stroke()});
+   fr[g].forEach(q=>{c.globalAlpha=Math.min(1,q.a);c.fillStyle='rgba(255,255,255,.92)';c.strokeStyle='rgba(70,150,200,.9)';c.lineWidth=1;c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill();c.stroke();c.globalAlpha=1});
+   c.restore();
+   if(g==0&&m.s==2&&m.f>0)tab(m.x,m.y,Math.pow(m.f,.6));
+   if(g==1&&m.s==2)gr.forEach(q=>{const al=Math.min(1,Math.max(0,(m.f-q.th*.85)/.15));if(al<=0)return;c.globalAlpha=al;c.fillStyle='#f08a24';c.strokeStyle='#d9741a';c.lineWidth=.5;c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill();c.stroke();c.globalAlpha=1});
+   if(drag==g){c.strokeStyle='#2e9e4f';c.lineWidth=3;c.setLineDash([7,5]);c.strokeRect(x-8,GT-24,GW+16,GB-GT+34);c.setLineDash([])}
+   c.strokeStyle='#12355b';c.lineWidth=3.5;c.lineJoin='round';c.lineCap='round';gp(g);c.stroke();c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=5;c.beginPath();c.moveTo(x+12,GT+14);c.lineTo(x+12,GB-40);c.stroke();
+   c.strokeStyle='rgba(18,53,91,.45)';c.lineWidth=2;[130,160,190].forEach((y,i)=>{c.beginPath();c.moveTo(x+GW,y);c.lineTo(x+GW-(i%2?9:14),y);c.stroke()});
+   lab(c,g?'Gelas 2: tablet digerus':'Gelas 1: tablet utuh',cx,14,13,'#12355b');lab(c,'200 mL air',cx,GB+22,11,'#5b7186');
+   c.fillStyle='#eef3f6';c.strokeStyle='#9aa7b2';c.lineWidth=2;c.setLineDash([6,4]);rr(cx-62,272,124,58,12);c.fill();c.stroke();c.setLineDash([]);lab(c,g?'Serbuk effervescent':'Tablet effervescent',cx,343,11,'#5b7186')}
+  it.forEach((m,i)=>{if(m.s>1)return;const k=m.s==1?1.12:1;if(m.s==0&&drag<0){c.strokeStyle='rgba(15,139,141,'+(.35+.35*Math.sin(performance.now()/300))+')';c.lineWidth=2.5;c.setLineDash([5,4]);c.beginPath();c.ellipse(m.x,m.y+(i?5:0),i?48:40,i?24:20,0,0,7);c.stroke();c.setLineDash([])}
+   if(m.s==1){c.fillStyle='rgba(18,53,91,.15)';c.beginPath();c.ellipse(m.x+4,m.y+22,i?36:28,6,0,0,7);c.fill()}
+   if(i)dish(m.x,m.y,k);else tab(m.x,m.y,k)});
+  if(it[0].s==0||it[1].s==0){lab(c,'☝ seret ke',CW/2,292,11,'#0f8b8d');lab(c,'dalam gelas ↑',CW/2,308,11,'#0f8b8d')}}
+ function txt(){const n=it.filter(m=>m.s==2).length;[0,1].forEach(i=>{const m=it[i];$('#vt'+(i+1)).textContent=m.s<2?'⏱ 0,0 detik':m.f<=0?'✓ Larut sempurna: '+fm(TT[i])+' detik':'⏱ '+fm(m.el)+' detik'});
+  const dn=it.every(m=>m.s==2&&m.f<=0);if(dn&&!S.vok){S.vok=1;upd()}
+  $('#vh').textContent=n==0?'👆 Seret (drag) tablet dari wadahnya ke Gelas 1 dan serbuk ke Gelas 2, lalu amati gelembung dan waktunya.':n==1&&!dn&&it.some(m=>m.s==0)?'Bagus! Sekarang seret bahan yang satunya lagi ke gelasnya.':dn?'Selesai! Bandingkan waktu larut kedua gelas, lalu jawab pertanyaan di samping.':'Amati gelembung dan waktu pada kedua gelas sampai habis bereaksi…'}
+ const P=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*CW/r.width,(e.clientY-r.top)*CH/r.height]},hitI=(x,y)=>it.findIndex((m,i)=>m.s==0&&Math.abs(x-m.x)<(i?44:38)&&Math.abs(y-m.y)<28);
+ cv.onpointerdown=e=>{const[x,y]=P(e),i=hitI(x,y);if(i<0)return;drag=i;mv=0;it[i].s=1;ox=x-it[i].x;oy=y-it[i].y;cv.setPointerCapture(e.pointerId);e.preventDefault()};
+ cv.onpointermove=e=>{const[x,y]=P(e);if(drag<0){cv.style.cursor=hitI(x,y)>=0?'grab':'';return}const m=it[drag];m.x=Math.max(30,Math.min(CW-30,x-ox));m.y=Math.max(26,Math.min(CH-20,y-oy));mv=1;cv.style.cursor='grabbing'};
+ cv.onpointerup=cv.onpointercancel=()=>{if(drag<0)return;const i=drag,m=it[i];drag=-1;cv.style.cursor='';const inG=g=>m.x>GX[g]-8&&m.x<GX[g]+GW+8&&m.y>GT-30&&m.y<GB;
+  if(inG(i)){m.s=2;m.t0=performance.now();m.vy=0;m.f=1;m.el=0;if(i==1){gr=[];for(let k=0;k<130;k++)gr.push({x:m.x+(Math.random()-.5)*50,y:m.y+Math.random()*14,vy:Math.random(),tx:GX[1]+14+Math.random()*(GW-28),ry:GB-4-Math.random()*Math.random()*16,r:1.5+Math.random()*1.7,th:Math.random(),L:0})}}
+  else{if(mv)T(inG(1-i)?(i?'Serbuk dimasukkan ke Gelas 2 ya':'Tablet utuh dimasukkan ke Gelas 1 ya'):'Seret sampai masuk ke dalam gelas');m.s=0;m.x=m.hx;m.y=m.hy}txt()};
+ $('#vrs').onclick=init;init();
+ (function loop(ts){requestAnimationFrame(loop);if(cur!=10){last=0;return}if(!last)last=ts;acc+=Math.min(100,ts-last);last=ts;while(acc>=16.67){acc-=16.67;step()}draw();txt()})(0)})();
+const LCK=[[/luas\s*(permukaan|bidang)/i,'luas permukaan'],[/tumbuk/i,'tumbukan'],[/(terpapar|lapisan|permukaan)/i,'partikel di permukaan'],[/efektif/i,'tumbukan efektif']];
+const LCK9=[[/luas\s*(permukaan|bidang)|bidang\s*sentuh/i,'luas permukaan'],[/tumbuk/i,'tumbukan'],[/(partikel|zat|padatan|caco).{0,50}(permukaan|terpapar|lapisan|bagian luar)|(permukaan|terpapar|lapisan|bagian luar).{0,50}partikel|terpapar/i,'partikel di permukaan'],[/efektif/i,'tumbukan efektif']];
+function chk9(){['a1','a2'].forEach((id,i)=>{const t=$('#'+id).value,box=$('#ck'+(i+1));
+ if(box.dataset.t!==undefined&&box.dataset.t!==t){box.dataset.t=t;box.className='ck';box.querySelector('.ckr').innerHTML=''}})}
+document.addEventListener('click',e=>{const b=e.target.closest('.ckb');if(!b)return;const i=+b.dataset.i,t=$('#a'+i).value,box=$('#ck'+i),r=box.querySelector('.ckr');
+ box.dataset.t=t;
+ if(!t.trim()){box.className='ck';r.innerHTML='Tulis jawabanmu dulu ya.';return}
+ const all=LCK9.every(k=>k[0].test(t));
+ box.className='ck'+(all?' ok':' no');
+ r.innerHTML=all?'✅ <b>Jawabanmu sudah tepat.</b>':'⚠️ <b>Jawabanmu belum tepat.</b> Coba lengkapi penjelasanmu.'});
+function labChk(){const t=$('#lex').value;$('#lck').innerHTML='<b>Cek penjelasanmu, sudahkah menyinggung:</b><br>'+LCK.map(k=>(k[0].test(t)?'✓ ':'○ ')+k[1]).join(' &nbsp; ')}
+/* ===== UJI KOMPETENSI ===== */
+const E={scored:0,score:0,a:[],built:0};
+const QS=[
+{q:'Pada materi "Luas Permukaan Bidang Sentuh" disebutkan bahwa reaksi zat padat terjadi pada permukaan yang bersentuhan dengan pereaksi. Jika batu kapur (CaCO₃) digerus menjadi serbuk dengan massa tetap, perubahan yang terjadi adalah ...',o:['Massa CaCO₃ bertambah sehingga lebih banyak zat yang bereaksi.','Ukuran partikel makin kecil sehingga luas permukaan bidang sentuhnya makin besar.','Ukuran partikel makin kecil sehingga luas permukaan bidang sentuhnya makin kecil.','CaCO₃ berubah menjadi zat lain yang lebih mudah bereaksi.'],k:1,x:'Menurut materi, makin kecil ukuran partikel zat padat (massa sama), makin luas permukaan bidang sentuhnya. Massa dan jenis zat tidak berubah.'},
+{q:'Menurut teori tumbukan pada materi "Kenali Laju Reaksi", tumbukan efektif adalah tumbukan yang ...',o:['terjadi antara semua partikel pereaksi yang bergerak.','memiliki energi minimum (energi aktivasi) dan arah/orientasi yang tepat.','hanya terjadi pada partikel yang diam di dasar gelas.','menghasilkan gelembung gas dalam jumlah paling banyak.'],k:1,x:'Tidak semua tumbukan menghasilkan reaksi. Tumbukan efektif harus memiliki energi minimum (energi aktivasi) dan orientasi yang tepat.'},
+{q:'Pada simulasi CaCO₃ + HCl, ion H⁺ pada Gelas A (bongkahan) lebih dahulu menumbuk partikel CaCO₃ di lapisan terluar, sedangkan pada Gelas B (serbuk) lebih banyak partikel yang terpapar. Akibatnya, pada Gelas B ...',o:['frekuensi tumbukan dan tumbukan efektif per detik lebih banyak sehingga reaksi lebih cepat selesai.','frekuensi tumbukan lebih sedikit sehingga reaksi lebih cepat selesai.','jumlah CaCO₃ lebih banyak sehingga gas CO₂ yang terbentuk lebih banyak.','semua tumbukan pasti efektif sehingga reaksi berlangsung seketika.'],k:0,x:'Pada serbuk lebih banyak partikel terpapar, sehingga frekuensi tumbukan dan tumbukan efektif per detik lebih banyak. Laju reaksi lebih besar, tetapi jumlah produk akhir tetap sama.'},
+{q:'Data simulasi Tahap 3 (hanya bentuk CaCO₃ yang berbeda): Gelas P selesai bereaksi dalam 46 detik dengan frekuensi tumbukan 30 per detik. Gelas Q selesai dalam 40 detik dengan frekuensi tumbukan 42 per detik. Kesimpulan yang tepat adalah ...',o:['Gelas P berisi serbuk karena waktu reaksinya lebih lama.','Gelas P dan Gelas Q berisi CaCO₃ dengan bentuk yang sama.','Gelas Q berisi bongkahan karena frekuensi tumbukannya lebih tinggi.','Gelas Q berisi serbuk karena luas permukaannya lebih besar, sehingga tumbukan lebih sering dan reaksi lebih cepat selesai.'],k:3,x:'Waktu reaksi lebih singkat dan frekuensi tumbukan lebih tinggi menunjukkan luas permukaan lebih besar, yaitu serbuk.'},
+{q:'Pada Orientasi Masalah, Rina memasukkan tablet vitamin C effervescent utuh ke Gelas 1 dan tablet yang sama (massa sama) yang digerus ke Gelas 2 pada 200 mL air bersuhu sama. Serbuk di Gelas 2 larut lebih cepat karena ...',o:['penggerusan menambah jumlah vitamin C sehingga gelembung lebih banyak.','penggerusan menaikkan suhu air sehingga vitamin C lebih mudah larut.','penggerusan memperbesar luas bidang sentuh dengan air sehingga tumbukan antarpartikel per satuan waktu lebih sering.','penggerusan membuat vitamin C berubah menjadi zat lain.'],k:2,x:'Massa dan suhu sama. Penggerusan hanya memperbesar luas bidang sentuh, sehingga tumbukan per detik lebih sering dan laju reaksi lebih besar.'}];
+function evBuild(){E.built=1;$('#evl').innerHTML=QS.map((q,i)=>`<div class="card eq" data-i="${i}" style="margin-bottom:12px;padding:14px 18px"><p style="font-weight:800;font-size:16px;margin-bottom:8px;line-height:1.45">${i+1}. ${q.q}</p>${q.o.map((t,j)=>`<button class="opt" data-v="${j}"><b>${'ABCD'[j]}.</b> ${t}</button>`).join('')}<div class="sm ex hide" style="margin-top:8px;font-size:14px;line-height:1.5"></div></div>`).join('')}
+function evEnter(){if(!E.built)evBuild();$('#p13').scrollTop=0}
+$('#evl').onclick=e=>{if(E.scored)return;const b=e.target.closest('.opt');if(!b)return;const cd=b.closest('.eq');cd.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x==b));E.a[+cd.dataset.i]=+b.dataset.v;upd()};
+$('#evl').oninput=upd;
+$('#ev').onclick=()=>{let ok=0;QS.forEach((q,i)=>{const good=E.a[i]===q.k;if(good)ok++;const cd=$$('.eq')[i];cd.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('sel');if(j==q.k)b.classList.add('good');else if(j==E.a[i])b.classList.add('bad')});const ex=cd.querySelector('.ex');ex.classList.remove('hide');ex.innerHTML=(good?'✅ <b>Benar.</b> ':'❌ <b>Belum tepat.</b> Jawaban benar: <b>'+'ABCD'[q.k]+'</b>. ')+q.x});
+ E.score=Math.round(ok/QS.length*100);E.ok=ok;E.scored=1;$('#evr').classList.remove('hide');$('#evs').textContent=E.score;$('#evt').textContent=`${ok} dari ${QS.length} soal benar. Baca pembahasan di bawah setiap soal.`;$('#evr').scrollIntoView({behavior:'smooth',block:'end'});upd()};
+function updX(){{const ol=$('#ow').value.trim().length;$('#n10').disabled=!(S.vok&&ol>=15);$('#k10').textContent=!S.vok?'Masukkan tablet dan serbuk ke gelas sampai habis bereaksi':ol<15?'Tulis jawabanmu (min. 15 huruf)':''}
+ labUI();labChk();chk9();const t=$('#lex').value.trim(),A=LB.A,B=LB.B;$('#n12').disabled=!(S.lp&&A.added&&B.added&&LZ.A&&LZ.B);
+ $('#k12').textContent=!S.lp?'Tahap 1: pilih prediksi':!(A.added&&B.added)?'Tahap 2: masukkan padatan ke kedua gelas':!(LZ.A&&LZ.B)?'Tahap 2: amati partikel hingga kedua gelas selesai bereaksi':'';
+ $('#n14').disabled=t.length<40;$('#k14').textContent=t.length<40?'Tulis penjelasanmu (min. 40 huruf)':'';
+ if(E.built){const n=QS.filter((_,i)=>E.a[i]!=null).length;$('#ev').disabled=E.scored||n<QS.length;$('#k13').textContent=E.scored?`Nilai: ${E.score}/100`:n<QS.length?`Jawab semua soal (${n}/${QS.length})`:''}
+ else{$('#ev').disabled=true;$('#k13').textContent=''}$('#fin2').disabled=!E.scored}
+
+function fit(){const st=$('#stg'),w=st.clientWidth||innerWidth,h=st.clientHeight||innerHeight,col=w<900||w<h*1.05,
+ sc=col?Math.min(1,(w-64)/524):Math.min(1,(h-48)/524,(w-64-360)/524),k=Math.max(.45,sc);
+ $('.zbox').classList.toggle('col',col);$('.lw').style.width=$('.lw').style.height=524*k+'px';$('.lens').style.transform=`scale(${k})`;
+ if(window.heroRs)heroRs()}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();upd();
+</script></body></html>
